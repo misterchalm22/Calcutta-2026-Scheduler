@@ -7,6 +7,7 @@ import { Match } from '../types/matches';
 
 export const MATCHES: Record<string, Match> = {
     // A section - round 1 (Monday). Loser mapping follows the official draw.
+    // A1 checked by TC
     'A1': {
         id: 'A1',
         section: 'A',
@@ -19,6 +20,8 @@ export const MATCHES: Record<string, Match> = {
         lossNext: 'D2',
         description: 'A Round 1'
     },
+
+    // A2 checked by TC
     'A2': {
         id: 'A2',
         section: 'A',
@@ -31,6 +34,7 @@ export const MATCHES: Record<string, Match> = {
         lossNext: 'D2',
         description: 'A Round 1'
     },
+    // A3 checked by TC
     'A3': {
         id: 'A3',
         section: 'A',
@@ -43,6 +47,8 @@ export const MATCHES: Record<string, Match> = {
         lossNext: 'D3',
         description: 'A Round 1'
     },
+
+    // Checked by TC
     'A4': {
         id: 'A4',
         section: 'A',
@@ -55,6 +61,8 @@ export const MATCHES: Record<string, Match> = {
         lossNext: 'D3',
         description: 'A Round 1'
     },
+
+    // Checked by TC
     'A5': {
         id: 'A5',
         section: 'A',
@@ -67,6 +75,8 @@ export const MATCHES: Record<string, Match> = {
         lossNext: 'D4',
         description: 'A Round 1'
     },
+
+    // Checked by TC
     'A6': {
         id: 'A6',
         section: 'A',
@@ -81,6 +91,7 @@ export const MATCHES: Record<string, Match> = {
     },
 
     // A section - round 1 (Tuesday).
+    // Checked by TC
     'A7': {
         id: 'A7',
         section: 'A',
@@ -93,6 +104,8 @@ export const MATCHES: Record<string, Match> = {
         lossNext: 'D5',
         description: 'A Round 1'
     },
+
+    // Checked by TC
     'A8': {
         id: 'A8',
         section: 'A',
@@ -105,6 +118,8 @@ export const MATCHES: Record<string, Match> = {
         lossNext: 'D5',
         description: 'A Round 1'
     },
+
+    // Checked by TC
     'A9': {
         id: 'A9',
         section: 'A',
@@ -119,6 +134,7 @@ export const MATCHES: Record<string, Match> = {
     },
 
     // A section - round 2.
+    // Checked by TC
     'A10': {
         id: 'A10',
         section: 'A',
@@ -131,6 +147,8 @@ export const MATCHES: Record<string, Match> = {
         lossNext: 'D1',
         description: 'A Round 2'
     },
+
+    // Checked by TC
     'A11': {
         id: 'A11',
         section: 'A',
@@ -142,6 +160,8 @@ export const MATCHES: Record<string, Match> = {
         lossNext: 'C1',
         description: 'A Round 2'
     },
+
+    // Checked by TC
     'A12': {
         id: 'A12',
         section: 'A',
@@ -153,6 +173,8 @@ export const MATCHES: Record<string, Match> = {
         lossNext: 'C1',
         description: 'A Round 2'
     },
+
+    // Checked by TC
     'A13': {
         id: 'A13',
         section: 'A',
@@ -164,6 +186,8 @@ export const MATCHES: Record<string, Match> = {
         lossNext: 'C2',
         description: 'A Round 2'
     },
+
+    // Checked by TC
     'A14': {
         id: 'A14',
         section: 'A',
@@ -177,6 +201,7 @@ export const MATCHES: Record<string, Match> = {
     },
 
     // A section - playoffs (A15 has three feeders; loser goes to B1).
+    // Checked by TC
     'A15': {
         id: 'A15',
         section: 'A',
@@ -189,6 +214,8 @@ export const MATCHES: Record<string, Match> = {
         description: 'A Quarterfinal'
     },
     // A16: winner goes to A_FINAL, loser to B_FINAL.
+
+    // Checked by TC
     'A16': {
         id: 'A16',
         section: 'A',
@@ -201,6 +228,7 @@ export const MATCHES: Record<string, Match> = {
         description: 'A Semifinal'
     },
     // A17: winner goes to A16, loser to B1.
+    // Checked by TC
     'A17': {
         id: 'A17',
         section: 'A',
@@ -214,6 +242,7 @@ export const MATCHES: Record<string, Match> = {
     },
 
     // A final.
+    // Checked by TC
     'A_FINAL': {
         id: 'A_FINAL',
         section: 'A',
@@ -227,6 +256,7 @@ export const MATCHES: Record<string, Match> = {
     },
 
     // B section - from A15/A16/A17 losers.
+    // Checked by TC
     'B1': {
         id: 'B1',
         section: 'B',
@@ -238,6 +268,8 @@ export const MATCHES: Record<string, Match> = {
         lossNext: 'OUT',
         description: 'B Semifinal'
     },
+
+    // Checked by TC
     'B_FINAL': {
         id: 'B_FINAL',
         section: 'B',
@@ -251,6 +283,7 @@ export const MATCHES: Record<string, Match> = {
     },
 
     // C section - from A11-A14 losers.
+    // Checked by TC
     'C1': {
         id: 'C1',
         section: 'C',
@@ -262,6 +295,8 @@ export const MATCHES: Record<string, Match> = {
         lossNext: 'OUT',
         description: 'C Semifinal'
     },
+
+    // Checked by TC
     'C2': {
         id: 'C2',
         section: 'C',
@@ -273,6 +308,7 @@ export const MATCHES: Record<string, Match> = {
         lossNext: 'OUT',
         description: 'C Semifinal'
     },
+    // Checked by TC
     'C_FINAL': {
         id: 'C_FINAL',
         section: 'C',
@@ -286,6 +322,7 @@ export const MATCHES: Record<string, Match> = {
     },
 
     // D section - from A1-A10 losers.
+    // Checked by TC
     'D1': {
         id: 'D1',
         section: 'D',
@@ -297,6 +334,8 @@ export const MATCHES: Record<string, Match> = {
         lossNext: 'E3',
         description: 'D Round 1'
     },
+
+    // Checked by TC
     'D2': {
         id: 'D2',
         section: 'D',
@@ -308,6 +347,8 @@ export const MATCHES: Record<string, Match> = {
         lossNext: 'E2',
         description: 'D Round 1'
     },
+
+    // Checked by TC
     'D3': {
         id: 'D3',
         section: 'D',
@@ -319,6 +360,8 @@ export const MATCHES: Record<string, Match> = {
         lossNext: 'E2',
         description: 'D Round 1'
     },
+
+    // Checked by TC
     'D4': {
         id: 'D4',
         section: 'D',
@@ -330,6 +373,8 @@ export const MATCHES: Record<string, Match> = {
         lossNext: 'E1',
         description: 'D Round 1'
     },
+
+    // Checked by TC
     'D5': {
         id: 'D5',
         section: 'D',
@@ -341,6 +386,8 @@ export const MATCHES: Record<string, Match> = {
         lossNext: 'E1',
         description: 'D Round 1'
     },
+
+    // Checked by TC
     'D6': {
         id: 'D6',
         section: 'D',
@@ -352,6 +399,8 @@ export const MATCHES: Record<string, Match> = {
         lossNext: 'OUT',
         description: 'D Quarterfinal'
     },
+
+    // Checked by TC
     'D7': {
         id: 'D7',
         section: 'D',
@@ -363,6 +412,8 @@ export const MATCHES: Record<string, Match> = {
         lossNext: 'OUT',
         description: 'D Semifinal'
     },
+
+    // Checked by TC
     'D8': {
         id: 'D8',
         section: 'D',
@@ -374,6 +425,8 @@ export const MATCHES: Record<string, Match> = {
         lossNext: 'OUT',
         description: 'D Semifinal'
     },
+
+    // Checked by TC
     'D_FINAL': {
         id: 'D_FINAL',
         section: 'D',
@@ -387,6 +440,7 @@ export const MATCHES: Record<string, Match> = {
     },
 
     // E section - last chance from D losers.
+    // Checked by TC
     'E1': {
         id: 'E1',
         section: 'E',
@@ -398,6 +452,7 @@ export const MATCHES: Record<string, Match> = {
         lossNext: 'OUT',
         description: 'E Round 1'
     },
+    // Checked by TC
     'E2': {
         id: 'E2',
         section: 'E',
@@ -409,6 +464,8 @@ export const MATCHES: Record<string, Match> = {
         lossNext: 'OUT',
         description: 'E Semifinal'
     },
+
+    // Checked by TC
     'E3': {
         id: 'E3',
         section: 'E',
@@ -420,6 +477,8 @@ export const MATCHES: Record<string, Match> = {
         lossNext: 'OUT',
         description: 'E Semifinal'
     },
+
+    // Checked by TC
     'E_FINAL': {
         id: 'E_FINAL',
         section: 'E',
