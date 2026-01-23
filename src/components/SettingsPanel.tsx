@@ -64,7 +64,7 @@ export function SettingsPanel({
 
             {/* Important dates */}
             <div style={{
-                background: 'var(--bg-tertiary)',
+                background: 'var(--bg-surface-subtle)',
                 padding: 'var(--space-4)',
                 borderRadius: 'var(--radius-md)',
                 marginBottom: 'var(--space-4)'

@@ -29,7 +29,7 @@ export const translations = {
 
         // Navigation
         simulator: 'Simulator',
-        schedule: 'My Schedule',
+        schedule: 'Schedule',
         settings: 'Settings',
         trackResults: 'Track Results',
         whatIfMode: 'What-If Mode',
@@ -57,7 +57,7 @@ export const translations = {
         betterLuck: 'Better luck next time!',
 
         // Schedule View
-        myPotentialSchedule: 'My Potential Schedule',
+        myPotentialSchedule: 'Potential Schedule',
         possibleGames: 'Possible Games',
         noGames: 'No games scheduled',
         ifWin: 'If WIN',
@@ -87,11 +87,6 @@ export const translations = {
         clearData: 'Clear All Data',
         confirmClear: 'Are you sure you want to clear all saved data?',
         language: 'Language',
-
-        // Simulation Mode
-        simulationMode: 'Simulation Mode',
-        simulationDesc: 'Exploring "what if" scenarios',
-        potentialOutcome: 'This is a potential outcome',
 
         // Lock Screen
         tournamentConcluded: 'Tournament Concluded',
@@ -126,7 +121,7 @@ export const translations = {
 
         // Navigation
         simulator: 'Simulateur',
-        schedule: 'Mon horaire',
+        schedule: 'Horaire',
         settings: 'Paramètres',
         trackResults: 'Suivre les résultats',
         whatIfMode: 'Mode hypothétique',
@@ -154,7 +149,7 @@ export const translations = {
         betterLuck: 'Meilleure chance la prochaine fois!',
 
         // Schedule View
-        myPotentialSchedule: 'Mon horaire potentiel',
+        myPotentialSchedule: 'Horaire potentiel',
         possibleGames: 'Matchs possibles',
         noGames: 'Aucun match prévu',
         ifWin: 'Si VICTOIRE',
@@ -184,11 +179,6 @@ export const translations = {
         clearData: 'Effacer toutes les données',
         confirmClear: 'Êtes-vous sûr de vouloir effacer toutes les données?',
         language: 'Langue',
-
-        // Simulation Mode
-        simulationMode: 'Mode simulation',
-        simulationDesc: 'Exploration de scénarios hypothétiques',
-        potentialOutcome: 'Ceci est un résultat potentiel',
 
         // Lock Screen
         tournamentConcluded: 'Tournoi terminé',

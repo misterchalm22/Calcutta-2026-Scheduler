@@ -61,6 +61,7 @@ interface ToggleProps {
 }
 
 export function Toggle({ checked, onChange, labelOn, labelOff, id }: ToggleProps) {
+    const isActive = checked;
     return (
         <button
             type="button"
@@ -69,11 +70,11 @@ export function Toggle({ checked, onChange, labelOn, labelOff, id }: ToggleProps
             style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: 'var(--space-3)',
-                padding: 'var(--space-4)',
+                gap: 'var(--space-4)',
                 width: '100%',
-                background: checked ? 'rgba(76, 175, 80, 0.15)' : 'rgba(244, 67, 54, 0.1)',
-                border: `3px solid ${checked ? 'var(--color-success)' : 'var(--color-error)'}`,
+                padding: 'var(--space-4)',
+                background: 'var(--bg-surface)',
+                border: isActive ? '2px solid var(--color-success)' : '2px solid var(--color-border)',
                 borderRadius: 'var(--radius-lg)',
                 cursor: 'pointer',
                 transition: 'all var(--transition-fast)',
@@ -82,35 +83,35 @@ export function Toggle({ checked, onChange, labelOn, labelOff, id }: ToggleProps
         >
             {/* Toggle indicator */}
             <div style={{
-                width: '60px',
-                height: '34px',
-                background: checked ? 'var(--color-success)' : 'var(--color-gray-400)',
+                width: '52px',
+                height: '32px',
+                background: isActive ? 'var(--color-success)' : 'var(--text-muted)',
                 borderRadius: 'var(--radius-full)',
                 position: 'relative',
                 flexShrink: 0,
-                transition: 'background var(--transition-fast)'
+                transition: 'background var(--transition-normal)'
             }}>
                 <div style={{
                     position: 'absolute',
-                    top: '3px',
-                    left: checked ? '29px' : '3px',
-                    width: '28px',
-                    height: '28px',
+                    top: '4px',
+                    left: isActive ? '24px' : '4px',
+                    width: '24px',
+                    height: '24px',
                     background: 'white',
                     borderRadius: '50%',
                     boxShadow: 'var(--shadow-sm)',
-                    transition: 'left var(--transition-fast)'
+                    transition: 'left var(--transition-normal)'
                 }} />
             </div>
 
             {/* Label */}
             <div>
                 <div style={{
-                    fontWeight: 700,
-                    fontSize: 'var(--font-size-lg)',
-                    color: checked ? 'var(--color-success-dark)' : 'var(--color-error-dark)'
+                    fontWeight: 'var(--font-weight-bold)',
+                    fontSize: 'var(--font-size-base)',
+                    color: isActive ? 'var(--color-success)' : 'var(--text-secondary)'
                 }}>
-                    {checked ? labelOn : labelOff}
+                    {isActive ? labelOn : labelOff}
                 </div>
             </div>
         </button>
@@ -196,7 +197,11 @@ export function PathNode({ matchId, result, isCurrent = false }: PathNodeProps) 
         <span className={className}>
             {icon && <span>{icon}</span>}
             {matchId}
-            {match && <span className="text-xs">({match.time})</span>}
+            {match && (
+                <span className="text-xs" style={{ opacity: 0.8, fontWeight: 500 }}>
+                    ({match.date.split(',')[0].slice(0, 3)} {match.time})
+                </span>
+            )}
         </span>
     );
 }
@@ -226,18 +231,24 @@ export function DisclaimerBanner({ lang = 'en' }: DisclaimerBannerProps) {
 interface HeaderProps {
     teamName?: string;
     lang?: Language;
+    children?: ReactNode;
 }
 
-export function Header({ teamName, lang = 'en' }: HeaderProps) {
+export function Header({ teamName, lang = 'en', children }: HeaderProps) {
     return (
-        <header className="header">
+        <header className="header" style={{ position: 'relative', padding: 'var(--space-6) var(--space-4) var(--space-4)' }}>
+            {children && (
+                <div className="no-print" style={{ position: 'absolute', top: 'var(--space-2)', right: 'var(--space-4)' }}>
+                    {children}
+                </div>
+            )}
             <h1>🥌 {lang === 'fr' ? 'Planificateur Calcutta' : 'Calcutta Planner'}</h1>
             <p className="header-subtitle">
                 {lang === 'fr' ? "Club de curling de Baie-d'Urfé" : "Baie d'Urfe Curling Club"} • 2026
             </p>
             {teamName && (
-                <p className="mt-2">
-                    <strong>{teamName}</strong>
+                <p style={{ marginTop: 'var(--space-1)', fontWeight: 600, color: 'var(--color-primary)' }}>
+                    {teamName}
                 </p>
             )}
         </header>
@@ -256,39 +267,43 @@ export function LanguageSwitcher({ lang, onChange }: LanguageSwitcherProps) {
     return (
         <div style={{
             display: 'flex',
-            justifyContent: 'center',
-            gap: 'var(--space-2)',
-            padding: 'var(--space-2)'
+            background: 'var(--bg-surface-subtle)',
+            padding: '2px',
+            borderRadius: 'var(--radius-md)',
+            border: '1px solid var(--color-border-subtle)',
+            fontSize: '0.75rem'
         }}>
             <button
                 onClick={() => onChange('en')}
                 style={{
-                    padding: 'var(--space-2) var(--space-4)',
+                    padding: '2px 8px',
                     border: 'none',
-                    borderRadius: 'var(--radius-md)',
-                    background: lang === 'en' ? 'var(--color-blue)' : 'var(--bg-tertiary)',
-                    color: lang === 'en' ? 'white' : 'var(--text-primary)',
+                    borderRadius: 'var(--radius-sm)',
+                    background: lang === 'en' ? 'var(--bg-surface)' : 'transparent',
+                    color: lang === 'en' ? 'var(--color-primary)' : 'var(--text-secondary)',
                     fontWeight: lang === 'en' ? 700 : 400,
                     cursor: 'pointer',
-                    transition: 'all var(--transition-fast)'
+                    transition: 'all var(--transition-fast)',
+                    fontSize: 'inherit'
                 }}
             >
-                English
+                EN
             </button>
             <button
                 onClick={() => onChange('fr')}
                 style={{
-                    padding: 'var(--space-2) var(--space-4)',
+                    padding: '2px 8px',
                     border: 'none',
-                    borderRadius: 'var(--radius-md)',
-                    background: lang === 'fr' ? 'var(--color-blue)' : 'var(--bg-tertiary)',
-                    color: lang === 'fr' ? 'white' : 'var(--text-primary)',
+                    borderRadius: 'var(--radius-sm)',
+                    background: lang === 'fr' ? 'var(--bg-surface)' : 'transparent',
+                    color: lang === 'fr' ? 'var(--color-primary)' : 'var(--text-secondary)',
                     fontWeight: lang === 'fr' ? 700 : 400,
                     cursor: 'pointer',
-                    transition: 'all var(--transition-fast)'
+                    transition: 'all var(--transition-fast)',
+                    fontSize: 'inherit'
                 }}
             >
-                Français
+                FR
             </button>
         </div>
     );

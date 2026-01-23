@@ -5,8 +5,8 @@
 
 import { Card, Button, SectionBadge, PathNode } from './ui';
 import type { MatchInfo } from '../hooks/useGameState';
-import type { TerminalState } from '../data/matches';
-import { getTerminalStateLabel } from '../data/matches';
+import type { TerminalState, Match } from '../types/matches';
+import { getTerminalStateLabel, getMatchSource, getHumanizedMatchName } from '../logic/matches';
 import type { Language } from '../data/i18n';
 import { translations } from '../data/i18n';
 
@@ -14,8 +14,6 @@ interface MatchCardProps {
     matchInfo: MatchInfo | null;
     terminalState: TerminalState | null;
     pathHistory: Array<{ matchId: string; result: 'win' | 'loss' }>;
-    isSimulating: boolean;
-    onRecordResult: (result: 'win' | 'loss') => void;
     onReset: () => void;
     onUndo: () => void;
     canUndo: boolean;
@@ -26,7 +24,6 @@ export function MatchCard({
     matchInfo,
     terminalState,
     pathHistory,
-    isSimulating,
     onRecordResult,
     onReset,
     onUndo,
@@ -44,7 +41,6 @@ export function MatchCard({
                 onReset={onReset}
                 onUndo={onUndo}
                 canUndo={canUndo}
-                isSimulating={isSimulating}
                 lang={lang}
             />
         );
@@ -64,63 +60,55 @@ export function MatchCard({
 
     return (
         <Card>
-            {/* Simulation indicator */}
-            {isSimulating && (
-                <div style={{
-                    background: 'var(--color-info)',
-                    color: 'white',
-                    padding: 'var(--space-2) var(--space-3)',
-                    borderRadius: 'var(--radius-sm)',
-                    marginBottom: 'var(--space-4)',
-                    textAlign: 'center',
-                    fontSize: 'var(--font-size-sm)'
-                }}>
-                    🔮 {t.simulationMode} — {t.simulationDesc}
-                </div>
-            )}
-
             {/* Path visualization */}
             {pathHistory.length > 0 && (
                 <PathDisplay pathHistory={pathHistory} currentMatchId={matchInfo.id} />
             )}
 
-            {/* Match info card */}
-            <div className="match-card">
-                <div className="match-id">
-                    {t.game} {matchInfo.id}
+            {/* Match info - simplified layout to avoid redundant boxes */}
+            <div className="text-center py-6" style={{ borderBottom: '1px solid var(--color-divider)', marginBottom: 'var(--space-8)' }}>
+                <div className="match-id" style={{ marginBottom: 'var(--space-1)', opacity: 0.7, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                    {getHumanizedMatchName(matchInfo.id)}
                 </div>
+                {getMatchSource(matchInfo.id, lang) && (
+                    <div className="text-muted mb-6" style={{ fontSize: 'var(--font-size-sm)', fontWeight: 500, fontStyle: 'italic' }}>
+                        {getMatchSource(matchInfo.id, lang)}
+                    </div>
+                )}
 
-                {/* Full date and time - very prominent */}
+                {/* Full date and time */}
                 <div style={{
-                    fontSize: 'var(--font-size-xl)',
-                    fontWeight: 700,
-                    color: 'var(--color-blue)',
-                    marginBottom: 'var(--space-2)'
+                    fontSize: 'var(--font-size-lg)',
+                    fontWeight: 600,
+                    color: 'var(--text-secondary)',
+                    marginBottom: 'var(--space-1)'
                 }}>
                     {matchInfo.date}
                 </div>
-                <div className="match-time">
+                <div className="match-time" style={{ fontSize: '3.5rem', fontWeight: 800, color: 'var(--text-main)', margin: 'var(--space-4) 0' }}>
                     {matchInfo.time}
                 </div>
 
-                <div className="match-opponent">
-                    {t.vs} <strong>{matchInfo.opponentDisplay}</strong>
+                <div className="match-opponent" style={{ fontSize: '1.25rem', marginBottom: 'var(--space-6)' }}>
+                    {t.vs} <strong style={{ color: 'var(--color-primary)' }}>{matchInfo.opponentDisplay}</strong>
                 </div>
 
-                <div className="flex gap-3 justify-center mb-4">
-                    <span className="badge">{lang === 'fr' ? 'Piste' : 'Sheet'} {matchInfo.sheet}</span>
+                <div className="flex gap-4 justify-center">
+                    <span className="badge" style={{ padding: 'var(--space-1) var(--space-3)' }}>
+                        {lang === 'fr' ? 'Piste' : 'Sheet'} {matchInfo.sheet}
+                    </span>
                     <SectionBadge section={matchInfo.section as 'A' | 'B' | 'C' | 'D' | 'E'} />
                 </div>
             </div>
 
             {/* Action buttons */}
-            <div className="mt-4">
-                <div className="flex gap-3">
+            <div className="mt-8">
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-6)' }}>
                     <Button
                         variant="success"
                         size="lg"
                         onClick={() => onRecordResult('win')}
-                        className="flex-1"
+                        style={{ padding: 'var(--space-5) var(--space-4)', fontSize: '1.2rem' }}
                     >
                         {t.weWon} 🏆
                     </Button>
@@ -128,21 +116,26 @@ export function MatchCard({
                         variant="danger"
                         size="lg"
                         onClick={() => onRecordResult('loss')}
-                        className="flex-1"
+                        style={{ padding: 'var(--space-5) var(--space-4)', fontSize: '1.2rem' }}
                     >
-                        {t.weLost} ❌
+                        {t.weLost} <span style={{ color: 'white', marginLeft: '4px', fontWeight: 800 }}>✕</span>
                     </Button>
                 </div>
 
-                <div className="flex gap-3 mt-3">
+                <div style={{ marginTop: 'var(--space-6)' }}>
+                    <Button
+                        variant="outline"
+                        onClick={onReset}
+                        block
+                        style={{ background: 'var(--bg-surface-subtle)', borderColor: 'var(--color-border)' }}
+                    >
+                        🔄 {t.startOver}
+                    </Button>
                     {canUndo && (
-                        <Button variant="outline" onClick={onUndo} className="flex-1">
+                        <Button variant="outline" onClick={onUndo} block className="mt-2" style={{ border: 'none', color: 'var(--text-muted)' }}>
                             ↩️ {t.undoLast}
                         </Button>
                     )}
-                    <Button variant="secondary" onClick={onReset} className="flex-1">
-                        🔄 {t.startOver}
-                    </Button>
                 </div>
             </div>
         </Card>
@@ -183,7 +176,6 @@ interface TerminalStateCardProps {
     onReset: () => void;
     onUndo: () => void;
     canUndo: boolean;
-    isSimulating: boolean;
     lang: Language;
 }
 
@@ -193,7 +185,6 @@ function TerminalStateCard({
     onReset,
     onUndo,
     canUndo,
-    isSimulating,
     lang
 }: TerminalStateCardProps) {
     const t = translations[lang];
@@ -202,20 +193,6 @@ function TerminalStateCard({
 
     return (
         <Card>
-            {isSimulating && (
-                <div style={{
-                    background: 'var(--color-info)',
-                    color: 'white',
-                    padding: 'var(--space-2) var(--space-3)',
-                    borderRadius: 'var(--radius-sm)',
-                    marginBottom: 'var(--space-4)',
-                    textAlign: 'center',
-                    fontSize: 'var(--font-size-sm)'
-                }}>
-                    🔮 {t.simulationMode} — {t.potentialOutcome}
-                </div>
-            )}
-
             {/* Path taken */}
             {pathHistory.length > 0 && (
                 <div className="path-display mb-4">
@@ -249,7 +226,7 @@ function TerminalStateCard({
                     </Button>
                 )}
                 <Button variant="primary" onClick={onReset} block={!canUndo}>
-                    🔄 {isSimulating ? t.tryAnotherPath : t.startOver}
+                    🔄 {t.startOver}
                 </Button>
             </div>
         </Card>

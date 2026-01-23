@@ -1,0 +1,336 @@
+CALCUTTA 2026 - EXHAUSTIVE TEAM PATH COMBINATIONS
+==================================================
+
+TEAM 1 (Starts in A1)
+--------------------------------
+A1 (Win) -> A10 (Win) -> A15 (Win) -> A_FINAL (Win) -> CHAMPION
+A1 (Win) -> A10 (Win) -> A15 (Win) -> A_FINAL (Loss) -> A_WINNER
+A1 (Win) -> A10 (Win) -> A15 (Loss) -> B1 (Win) -> B_FINAL (Win) -> B_WINNER
+A1 (Win) -> A10 (Win) -> A15 (Loss) -> B1 (Win) -> B_FINAL (Loss) -> OUT
+A1 (Win) -> A10 (Win) -> A15 (Loss) -> B1 (Loss) -> OUT
+A1 (Win) -> A10 (Loss) -> D1 (Win) -> D7 (Win) -> D_FINAL (Win) -> D_WINNER
+A1 (Win) -> A10 (Loss) -> D1 (Win) -> D7 (Win) -> D_FINAL (Loss) -> OUT
+A1 (Win) -> A10 (Loss) -> D1 (Win) -> D7 (Loss) -> OUT
+A1 (Win) -> A10 (Loss) -> D1 (Loss) -> E3 (Win) -> E_FINAL (Win) -> E_WINNER
+A1 (Win) -> A10 (Loss) -> D1 (Loss) -> E3 (Win) -> E_FINAL (Loss) -> OUT
+A1 (Win) -> A10 (Loss) -> D1 (Loss) -> E3 (Loss) -> OUT
+A1 (Loss) -> D2 (Win) -> D6 (Win) -> D7 (Win) -> D_FINAL (Win) -> D_WINNER
+A1 (Loss) -> D2 (Win) -> D6 (Win) -> D7 (Win) -> D_FINAL (Loss) -> OUT
+A1 (Loss) -> D2 (Win) -> D6 (Win) -> D7 (Loss) -> OUT
+A1 (Loss) -> D2 (Win) -> D6 (Loss) -> OUT
+A1 (Loss) -> D2 (Loss) -> E2 (Win) -> E_FINAL (Win) -> E_WINNER
+A1 (Loss) -> D2 (Loss) -> E2 (Win) -> E_FINAL (Loss) -> OUT
+A1 (Loss) -> D2 (Loss) -> E2 (Loss) -> OUT
+
+TEAM 2 (Starts in A4)
+--------------------------------
+A4 (Win) -> A12 (Win) -> A16 (Win) -> A_FINAL (Win) -> CHAMPION
+A4 (Win) -> A12 (Win) -> A16 (Win) -> A_FINAL (Loss) -> A_WINNER
+A4 (Win) -> A12 (Win) -> A16 (Loss) -> B_FINAL (Win) -> B_WINNER
+A4 (Win) -> A12 (Win) -> A16 (Loss) -> B_FINAL (Loss) -> OUT
+A4 (Win) -> A12 (Loss) -> C1 (Win) -> C_FINAL (Win) -> C_WINNER
+A4 (Win) -> A12 (Loss) -> C1 (Win) -> C_FINAL (Loss) -> OUT
+A4 (Win) -> A12 (Loss) -> C1 (Loss) -> OUT
+A4 (Loss) -> D3 (Win) -> D6 (Win) -> D7 (Win) -> D_FINAL (Win) -> D_WINNER
+A4 (Loss) -> D3 (Win) -> D6 (Win) -> D7 (Win) -> D_FINAL (Loss) -> OUT
+A4 (Loss) -> D3 (Win) -> D6 (Win) -> D7 (Loss) -> OUT
+A4 (Loss) -> D3 (Win) -> D6 (Loss) -> OUT
+A4 (Loss) -> D3 (Loss) -> E2 (Win) -> E_FINAL (Win) -> E_WINNER
+A4 (Loss) -> D3 (Loss) -> E2 (Win) -> E_FINAL (Loss) -> OUT
+A4 (Loss) -> D3 (Loss) -> E2 (Loss) -> OUT
+
+TEAM 3 (Starts in A8)
+--------------------------------
+A8 (Win) -> A14 (Win) -> A16 (Win) -> A_FINAL (Win) -> CHAMPION
+A8 (Win) -> A14 (Win) -> A16 (Win) -> A_FINAL (Loss) -> A_WINNER
+A8 (Win) -> A14 (Win) -> A16 (Loss) -> B_FINAL (Win) -> B_WINNER
+A8 (Win) -> A14 (Win) -> A16 (Loss) -> B_FINAL (Loss) -> OUT
+A8 (Win) -> A14 (Loss) -> C2 (Win) -> C_FINAL (Win) -> C_WINNER
+A8 (Win) -> A14 (Loss) -> C2 (Win) -> C_FINAL (Loss) -> OUT
+A8 (Win) -> A14 (Loss) -> C2 (Loss) -> OUT
+A8 (Loss) -> D5 (Win) -> D8 (Win) -> D_FINAL (Win) -> D_WINNER
+A8 (Loss) -> D5 (Win) -> D8 (Win) -> D_FINAL (Loss) -> OUT
+A8 (Loss) -> D5 (Win) -> D8 (Loss) -> OUT
+A8 (Loss) -> D5 (Loss) -> E1 (Win) -> E3 (Win) -> E_FINAL (Win) -> E_WINNER
+A8 (Loss) -> D5 (Loss) -> E1 (Win) -> E3 (Win) -> E_FINAL (Loss) -> OUT
+A8 (Loss) -> D5 (Loss) -> E1 (Win) -> E3 (Loss) -> OUT
+A8 (Loss) -> D5 (Loss) -> E1 (Loss) -> OUT
+
+TEAM 4 (Starts in A9)
+--------------------------------
+A9 (Win) -> A14 (Win) -> A16 (Win) -> A_FINAL (Win) -> CHAMPION
+A9 (Win) -> A14 (Win) -> A16 (Win) -> A_FINAL (Loss) -> A_WINNER
+A9 (Win) -> A14 (Win) -> A16 (Loss) -> B_FINAL (Win) -> B_WINNER
+A9 (Win) -> A14 (Win) -> A16 (Loss) -> B_FINAL (Loss) -> OUT
+A9 (Win) -> A14 (Loss) -> C2 (Win) -> C_FINAL (Win) -> C_WINNER
+A9 (Win) -> A14 (Loss) -> C2 (Win) -> C_FINAL (Loss) -> OUT
+A9 (Win) -> A14 (Loss) -> C2 (Loss) -> OUT
+A9 (Loss) -> D1 (Win) -> D7 (Win) -> D_FINAL (Win) -> D_WINNER
+A9 (Loss) -> D1 (Win) -> D7 (Win) -> D_FINAL (Loss) -> OUT
+A9 (Loss) -> D1 (Win) -> D7 (Loss) -> OUT
+A9 (Loss) -> D1 (Loss) -> E3 (Win) -> E_FINAL (Win) -> E_WINNER
+A9 (Loss) -> D1 (Loss) -> E3 (Win) -> E_FINAL (Loss) -> OUT
+A9 (Loss) -> D1 (Loss) -> E3 (Loss) -> OUT
+
+TEAM 5 (Starts in A7)
+--------------------------------
+A7 (Win) -> A13 (Win) -> A17 (Win) -> A_FINAL (Win) -> CHAMPION
+A7 (Win) -> A13 (Win) -> A17 (Win) -> A_FINAL (Loss) -> A_WINNER
+A7 (Win) -> A13 (Win) -> A17 (Loss) -> B1 (Win) -> B_FINAL (Win) -> B_WINNER
+A7 (Win) -> A13 (Win) -> A17 (Loss) -> B1 (Win) -> B_FINAL (Loss) -> OUT
+A7 (Win) -> A13 (Win) -> A17 (Loss) -> B1 (Loss) -> OUT
+A7 (Win) -> A13 (Loss) -> C2 (Win) -> C_FINAL (Win) -> C_WINNER
+A7 (Win) -> A13 (Loss) -> C2 (Win) -> C_FINAL (Loss) -> OUT
+A7 (Win) -> A13 (Loss) -> C2 (Loss) -> OUT
+A7 (Loss) -> D5 (Win) -> D8 (Win) -> D_FINAL (Win) -> D_WINNER
+A7 (Loss) -> D5 (Win) -> D8 (Win) -> D_FINAL (Loss) -> OUT
+A7 (Loss) -> D5 (Win) -> D8 (Loss) -> OUT
+A7 (Loss) -> D5 (Loss) -> E1 (Win) -> E3 (Win) -> E_FINAL (Win) -> E_WINNER
+A7 (Loss) -> D5 (Loss) -> E1 (Win) -> E3 (Win) -> E_FINAL (Loss) -> OUT
+A7 (Loss) -> D5 (Loss) -> E1 (Win) -> E3 (Loss) -> OUT
+A7 (Loss) -> D5 (Loss) -> E1 (Loss) -> OUT
+
+TEAM 6 (Starts in A3)
+--------------------------------
+A3 (Win) -> A11 (Win) -> A15 (Win) -> A_FINAL (Win) -> CHAMPION
+A3 (Win) -> A11 (Win) -> A15 (Win) -> A_FINAL (Loss) -> A_WINNER
+A3 (Win) -> A11 (Win) -> A15 (Loss) -> B1 (Win) -> B_FINAL (Win) -> B_WINNER
+A3 (Win) -> A11 (Win) -> A15 (Loss) -> B1 (Win) -> B_FINAL (Loss) -> OUT
+A3 (Win) -> A11 (Win) -> A15 (Loss) -> B1 (Loss) -> OUT
+A3 (Win) -> A11 (Loss) -> C1 (Win) -> C_FINAL (Win) -> C_WINNER
+A3 (Win) -> A11 (Loss) -> C1 (Win) -> C_FINAL (Loss) -> OUT
+A3 (Win) -> A11 (Loss) -> C1 (Loss) -> OUT
+A3 (Loss) -> D3 (Win) -> D6 (Win) -> D7 (Win) -> D_FINAL (Win) -> D_WINNER
+A3 (Loss) -> D3 (Win) -> D6 (Win) -> D7 (Win) -> D_FINAL (Loss) -> OUT
+A3 (Loss) -> D3 (Win) -> D6 (Win) -> D7 (Loss) -> OUT
+A3 (Loss) -> D3 (Win) -> D6 (Loss) -> OUT
+A3 (Loss) -> D3 (Loss) -> E2 (Win) -> E_FINAL (Win) -> E_WINNER
+A3 (Loss) -> D3 (Loss) -> E2 (Win) -> E_FINAL (Loss) -> OUT
+A3 (Loss) -> D3 (Loss) -> E2 (Loss) -> OUT
+
+TEAM 7 (Starts in A3)
+--------------------------------
+A3 (Win) -> A11 (Win) -> A15 (Win) -> A_FINAL (Win) -> CHAMPION
+A3 (Win) -> A11 (Win) -> A15 (Win) -> A_FINAL (Loss) -> A_WINNER
+A3 (Win) -> A11 (Win) -> A15 (Loss) -> B1 (Win) -> B_FINAL (Win) -> B_WINNER
+A3 (Win) -> A11 (Win) -> A15 (Loss) -> B1 (Win) -> B_FINAL (Loss) -> OUT
+A3 (Win) -> A11 (Win) -> A15 (Loss) -> B1 (Loss) -> OUT
+A3 (Win) -> A11 (Loss) -> C1 (Win) -> C_FINAL (Win) -> C_WINNER
+A3 (Win) -> A11 (Loss) -> C1 (Win) -> C_FINAL (Loss) -> OUT
+A3 (Win) -> A11 (Loss) -> C1 (Loss) -> OUT
+A3 (Loss) -> D3 (Win) -> D6 (Win) -> D7 (Win) -> D_FINAL (Win) -> D_WINNER
+A3 (Loss) -> D3 (Win) -> D6 (Win) -> D7 (Win) -> D_FINAL (Loss) -> OUT
+A3 (Loss) -> D3 (Win) -> D6 (Win) -> D7 (Loss) -> OUT
+A3 (Loss) -> D3 (Win) -> D6 (Loss) -> OUT
+A3 (Loss) -> D3 (Loss) -> E2 (Win) -> E_FINAL (Win) -> E_WINNER
+A3 (Loss) -> D3 (Loss) -> E2 (Win) -> E_FINAL (Loss) -> OUT
+A3 (Loss) -> D3 (Loss) -> E2 (Loss) -> OUT
+
+TEAM 8 (Starts in A4)
+--------------------------------
+A4 (Win) -> A12 (Win) -> A16 (Win) -> A_FINAL (Win) -> CHAMPION
+A4 (Win) -> A12 (Win) -> A16 (Win) -> A_FINAL (Loss) -> A_WINNER
+A4 (Win) -> A12 (Win) -> A16 (Loss) -> B_FINAL (Win) -> B_WINNER
+A4 (Win) -> A12 (Win) -> A16 (Loss) -> B_FINAL (Loss) -> OUT
+A4 (Win) -> A12 (Loss) -> C1 (Win) -> C_FINAL (Win) -> C_WINNER
+A4 (Win) -> A12 (Loss) -> C1 (Win) -> C_FINAL (Loss) -> OUT
+A4 (Win) -> A12 (Loss) -> C1 (Loss) -> OUT
+A4 (Loss) -> D3 (Win) -> D6 (Win) -> D7 (Win) -> D_FINAL (Win) -> D_WINNER
+A4 (Loss) -> D3 (Win) -> D6 (Win) -> D7 (Win) -> D_FINAL (Loss) -> OUT
+A4 (Loss) -> D3 (Win) -> D6 (Win) -> D7 (Loss) -> OUT
+A4 (Loss) -> D3 (Win) -> D6 (Loss) -> OUT
+A4 (Loss) -> D3 (Loss) -> E2 (Win) -> E_FINAL (Win) -> E_WINNER
+A4 (Loss) -> D3 (Loss) -> E2 (Win) -> E_FINAL (Loss) -> OUT
+A4 (Loss) -> D3 (Loss) -> E2 (Loss) -> OUT
+
+TEAM 9 (Starts in A6)
+--------------------------------
+A6 (Win) -> A13 (Win) -> A17 (Win) -> A_FINAL (Win) -> CHAMPION
+A6 (Win) -> A13 (Win) -> A17 (Win) -> A_FINAL (Loss) -> A_WINNER
+A6 (Win) -> A13 (Win) -> A17 (Loss) -> B1 (Win) -> B_FINAL (Win) -> B_WINNER
+A6 (Win) -> A13 (Win) -> A17 (Loss) -> B1 (Win) -> B_FINAL (Loss) -> OUT
+A6 (Win) -> A13 (Win) -> A17 (Loss) -> B1 (Loss) -> OUT
+A6 (Win) -> A13 (Loss) -> C2 (Win) -> C_FINAL (Win) -> C_WINNER
+A6 (Win) -> A13 (Loss) -> C2 (Win) -> C_FINAL (Loss) -> OUT
+A6 (Win) -> A13 (Loss) -> C2 (Loss) -> OUT
+A6 (Loss) -> D4 (Win) -> D8 (Win) -> D_FINAL (Win) -> D_WINNER
+A6 (Loss) -> D4 (Win) -> D8 (Win) -> D_FINAL (Loss) -> OUT
+A6 (Loss) -> D4 (Win) -> D8 (Loss) -> OUT
+A6 (Loss) -> D4 (Loss) -> E1 (Win) -> E3 (Win) -> E_FINAL (Win) -> E_WINNER
+A6 (Loss) -> D4 (Loss) -> E1 (Win) -> E3 (Win) -> E_FINAL (Loss) -> OUT
+A6 (Loss) -> D4 (Loss) -> E1 (Win) -> E3 (Loss) -> OUT
+A6 (Loss) -> D4 (Loss) -> E1 (Loss) -> OUT
+
+TEAM 10 (Starts in A10)
+--------------------------------
+A10 (Win) -> A15 (Win) -> A_FINAL (Win) -> CHAMPION
+A10 (Win) -> A15 (Win) -> A_FINAL (Loss) -> A_WINNER
+A10 (Win) -> A15 (Loss) -> B1 (Win) -> B_FINAL (Win) -> B_WINNER
+A10 (Win) -> A15 (Loss) -> B1 (Win) -> B_FINAL (Loss) -> OUT
+A10 (Win) -> A15 (Loss) -> B1 (Loss) -> OUT
+A10 (Loss) -> D1 (Win) -> D7 (Win) -> D_FINAL (Win) -> D_WINNER
+A10 (Loss) -> D1 (Win) -> D7 (Win) -> D_FINAL (Loss) -> OUT
+A10 (Loss) -> D1 (Win) -> D7 (Loss) -> OUT
+A10 (Loss) -> D1 (Loss) -> E3 (Win) -> E_FINAL (Win) -> E_WINNER
+A10 (Loss) -> D1 (Loss) -> E3 (Win) -> E_FINAL (Loss) -> OUT
+A10 (Loss) -> D1 (Loss) -> E3 (Loss) -> OUT
+
+TEAM 11 (Starts in A5)
+--------------------------------
+A5 (Win) -> A12 (Win) -> A16 (Win) -> A_FINAL (Win) -> CHAMPION
+A5 (Win) -> A12 (Win) -> A16 (Win) -> A_FINAL (Loss) -> A_WINNER
+A5 (Win) -> A12 (Win) -> A16 (Loss) -> B_FINAL (Win) -> B_WINNER
+A5 (Win) -> A12 (Win) -> A16 (Loss) -> B_FINAL (Loss) -> OUT
+A5 (Win) -> A12 (Loss) -> C1 (Win) -> C_FINAL (Win) -> C_WINNER
+A5 (Win) -> A12 (Loss) -> C1 (Win) -> C_FINAL (Loss) -> OUT
+A5 (Win) -> A12 (Loss) -> C1 (Loss) -> OUT
+A5 (Loss) -> D4 (Win) -> D8 (Win) -> D_FINAL (Win) -> D_WINNER
+A5 (Loss) -> D4 (Win) -> D8 (Win) -> D_FINAL (Loss) -> OUT
+A5 (Loss) -> D4 (Win) -> D8 (Loss) -> OUT
+A5 (Loss) -> D4 (Loss) -> E1 (Win) -> E3 (Win) -> E_FINAL (Win) -> E_WINNER
+A5 (Loss) -> D4 (Loss) -> E1 (Win) -> E3 (Win) -> E_FINAL (Loss) -> OUT
+A5 (Loss) -> D4 (Loss) -> E1 (Win) -> E3 (Loss) -> OUT
+A5 (Loss) -> D4 (Loss) -> E1 (Loss) -> OUT
+
+TEAM 12 (Starts in A9)
+--------------------------------
+A9 (Win) -> A14 (Win) -> A16 (Win) -> A_FINAL (Win) -> CHAMPION
+A9 (Win) -> A14 (Win) -> A16 (Win) -> A_FINAL (Loss) -> A_WINNER
+A9 (Win) -> A14 (Win) -> A16 (Loss) -> B_FINAL (Win) -> B_WINNER
+A9 (Win) -> A14 (Win) -> A16 (Loss) -> B_FINAL (Loss) -> OUT
+A9 (Win) -> A14 (Loss) -> C2 (Win) -> C_FINAL (Win) -> C_WINNER
+A9 (Win) -> A14 (Loss) -> C2 (Win) -> C_FINAL (Loss) -> OUT
+A9 (Win) -> A14 (Loss) -> C2 (Loss) -> OUT
+A9 (Loss) -> D1 (Win) -> D7 (Win) -> D_FINAL (Win) -> D_WINNER
+A9 (Loss) -> D1 (Win) -> D7 (Win) -> D_FINAL (Loss) -> OUT
+A9 (Loss) -> D1 (Win) -> D7 (Loss) -> OUT
+A9 (Loss) -> D1 (Loss) -> E3 (Win) -> E_FINAL (Win) -> E_WINNER
+A9 (Loss) -> D1 (Loss) -> E3 (Win) -> E_FINAL (Loss) -> OUT
+A9 (Loss) -> D1 (Loss) -> E3 (Loss) -> OUT
+
+TEAM 13 (Starts in A6)
+--------------------------------
+A6 (Win) -> A13 (Win) -> A17 (Win) -> A_FINAL (Win) -> CHAMPION
+A6 (Win) -> A13 (Win) -> A17 (Win) -> A_FINAL (Loss) -> A_WINNER
+A6 (Win) -> A13 (Win) -> A17 (Loss) -> B1 (Win) -> B_FINAL (Win) -> B_WINNER
+A6 (Win) -> A13 (Win) -> A17 (Loss) -> B1 (Win) -> B_FINAL (Loss) -> OUT
+A6 (Win) -> A13 (Win) -> A17 (Loss) -> B1 (Loss) -> OUT
+A6 (Win) -> A13 (Loss) -> C2 (Win) -> C_FINAL (Win) -> C_WINNER
+A6 (Win) -> A13 (Loss) -> C2 (Win) -> C_FINAL (Loss) -> OUT
+A6 (Win) -> A13 (Loss) -> C2 (Loss) -> OUT
+A6 (Loss) -> D4 (Win) -> D8 (Win) -> D_FINAL (Win) -> D_WINNER
+A6 (Loss) -> D4 (Win) -> D8 (Win) -> D_FINAL (Loss) -> OUT
+A6 (Loss) -> D4 (Win) -> D8 (Loss) -> OUT
+A6 (Loss) -> D4 (Loss) -> E1 (Win) -> E3 (Win) -> E_FINAL (Win) -> E_WINNER
+A6 (Loss) -> D4 (Loss) -> E1 (Win) -> E3 (Win) -> E_FINAL (Loss) -> OUT
+A6 (Loss) -> D4 (Loss) -> E1 (Win) -> E3 (Loss) -> OUT
+A6 (Loss) -> D4 (Loss) -> E1 (Loss) -> OUT
+
+TEAM 14 (Starts in A5)
+--------------------------------
+A5 (Win) -> A12 (Win) -> A16 (Win) -> A_FINAL (Win) -> CHAMPION
+A5 (Win) -> A12 (Win) -> A16 (Win) -> A_FINAL (Loss) -> A_WINNER
+A5 (Win) -> A12 (Win) -> A16 (Loss) -> B_FINAL (Win) -> B_WINNER
+A5 (Win) -> A12 (Win) -> A16 (Loss) -> B_FINAL (Loss) -> OUT
+A5 (Win) -> A12 (Loss) -> C1 (Win) -> C_FINAL (Win) -> C_WINNER
+A5 (Win) -> A12 (Loss) -> C1 (Win) -> C_FINAL (Loss) -> OUT
+A5 (Win) -> A12 (Loss) -> C1 (Loss) -> OUT
+A5 (Loss) -> D4 (Win) -> D8 (Win) -> D_FINAL (Win) -> D_WINNER
+A5 (Loss) -> D4 (Win) -> D8 (Win) -> D_FINAL (Loss) -> OUT
+A5 (Loss) -> D4 (Win) -> D8 (Loss) -> OUT
+A5 (Loss) -> D4 (Loss) -> E1 (Win) -> E3 (Win) -> E_FINAL (Win) -> E_WINNER
+A5 (Loss) -> D4 (Loss) -> E1 (Win) -> E3 (Win) -> E_FINAL (Loss) -> OUT
+A5 (Loss) -> D4 (Loss) -> E1 (Win) -> E3 (Loss) -> OUT
+A5 (Loss) -> D4 (Loss) -> E1 (Loss) -> OUT
+
+TEAM 15 (Starts in A1)
+--------------------------------
+A1 (Win) -> A10 (Win) -> A15 (Win) -> A_FINAL (Win) -> CHAMPION
+A1 (Win) -> A10 (Win) -> A15 (Win) -> A_FINAL (Loss) -> A_WINNER
+A1 (Win) -> A10 (Win) -> A15 (Loss) -> B1 (Win) -> B_FINAL (Win) -> B_WINNER
+A1 (Win) -> A10 (Win) -> A15 (Loss) -> B1 (Win) -> B_FINAL (Loss) -> OUT
+A1 (Win) -> A10 (Win) -> A15 (Loss) -> B1 (Loss) -> OUT
+A1 (Win) -> A10 (Loss) -> D1 (Win) -> D7 (Win) -> D_FINAL (Win) -> D_WINNER
+A1 (Win) -> A10 (Loss) -> D1 (Win) -> D7 (Win) -> D_FINAL (Loss) -> OUT
+A1 (Win) -> A10 (Loss) -> D1 (Win) -> D7 (Loss) -> OUT
+A1 (Win) -> A10 (Loss) -> D1 (Loss) -> E3 (Win) -> E_FINAL (Win) -> E_WINNER
+A1 (Win) -> A10 (Loss) -> D1 (Loss) -> E3 (Win) -> E_FINAL (Loss) -> OUT
+A1 (Win) -> A10 (Loss) -> D1 (Loss) -> E3 (Loss) -> OUT
+A1 (Loss) -> D2 (Win) -> D6 (Win) -> D7 (Win) -> D_FINAL (Win) -> D_WINNER
+A1 (Loss) -> D2 (Win) -> D6 (Win) -> D7 (Win) -> D_FINAL (Loss) -> OUT
+A1 (Loss) -> D2 (Win) -> D6 (Win) -> D7 (Loss) -> OUT
+A1 (Loss) -> D2 (Win) -> D6 (Loss) -> OUT
+A1 (Loss) -> D2 (Loss) -> E2 (Win) -> E_FINAL (Win) -> E_WINNER
+A1 (Loss) -> D2 (Loss) -> E2 (Win) -> E_FINAL (Loss) -> OUT
+A1 (Loss) -> D2 (Loss) -> E2 (Loss) -> OUT
+
+TEAM 16 (Starts in A2)
+--------------------------------
+A2 (Win) -> A11 (Win) -> A15 (Win) -> A_FINAL (Win) -> CHAMPION
+A2 (Win) -> A11 (Win) -> A15 (Win) -> A_FINAL (Loss) -> A_WINNER
+A2 (Win) -> A11 (Win) -> A15 (Loss) -> B1 (Win) -> B_FINAL (Win) -> B_WINNER
+A2 (Win) -> A11 (Win) -> A15 (Loss) -> B1 (Win) -> B_FINAL (Loss) -> OUT
+A2 (Win) -> A11 (Win) -> A15 (Loss) -> B1 (Loss) -> OUT
+A2 (Win) -> A11 (Loss) -> C1 (Win) -> C_FINAL (Win) -> C_WINNER
+A2 (Win) -> A11 (Loss) -> C1 (Win) -> C_FINAL (Loss) -> OUT
+A2 (Win) -> A11 (Loss) -> C1 (Loss) -> OUT
+A2 (Loss) -> D2 (Win) -> D6 (Win) -> D7 (Win) -> D_FINAL (Win) -> D_WINNER
+A2 (Loss) -> D2 (Win) -> D6 (Win) -> D7 (Win) -> D_FINAL (Loss) -> OUT
+A2 (Loss) -> D2 (Win) -> D6 (Win) -> D7 (Loss) -> OUT
+A2 (Loss) -> D2 (Win) -> D6 (Loss) -> OUT
+A2 (Loss) -> D2 (Loss) -> E2 (Win) -> E_FINAL (Win) -> E_WINNER
+A2 (Loss) -> D2 (Loss) -> E2 (Win) -> E_FINAL (Loss) -> OUT
+A2 (Loss) -> D2 (Loss) -> E2 (Loss) -> OUT
+
+TEAM 17 (Starts in A2)
+--------------------------------
+A2 (Win) -> A11 (Win) -> A15 (Win) -> A_FINAL (Win) -> CHAMPION
+A2 (Win) -> A11 (Win) -> A15 (Win) -> A_FINAL (Loss) -> A_WINNER
+A2 (Win) -> A11 (Win) -> A15 (Loss) -> B1 (Win) -> B_FINAL (Win) -> B_WINNER
+A2 (Win) -> A11 (Win) -> A15 (Loss) -> B1 (Win) -> B_FINAL (Loss) -> OUT
+A2 (Win) -> A11 (Win) -> A15 (Loss) -> B1 (Loss) -> OUT
+A2 (Win) -> A11 (Loss) -> C1 (Win) -> C_FINAL (Win) -> C_WINNER
+A2 (Win) -> A11 (Loss) -> C1 (Win) -> C_FINAL (Loss) -> OUT
+A2 (Win) -> A11 (Loss) -> C1 (Loss) -> OUT
+A2 (Loss) -> D2 (Win) -> D6 (Win) -> D7 (Win) -> D_FINAL (Win) -> D_WINNER
+A2 (Loss) -> D2 (Win) -> D6 (Win) -> D7 (Win) -> D_FINAL (Loss) -> OUT
+A2 (Loss) -> D2 (Win) -> D6 (Win) -> D7 (Loss) -> OUT
+A2 (Loss) -> D2 (Win) -> D6 (Loss) -> OUT
+A2 (Loss) -> D2 (Loss) -> E2 (Win) -> E_FINAL (Win) -> E_WINNER
+A2 (Loss) -> D2 (Loss) -> E2 (Win) -> E_FINAL (Loss) -> OUT
+A2 (Loss) -> D2 (Loss) -> E2 (Loss) -> OUT
+
+TEAM 18 (Starts in A8)
+--------------------------------
+A8 (Win) -> A14 (Win) -> A16 (Win) -> A_FINAL (Win) -> CHAMPION
+A8 (Win) -> A14 (Win) -> A16 (Win) -> A_FINAL (Loss) -> A_WINNER
+A8 (Win) -> A14 (Win) -> A16 (Loss) -> B_FINAL (Win) -> B_WINNER
+A8 (Win) -> A14 (Win) -> A16 (Loss) -> B_FINAL (Loss) -> OUT
+A8 (Win) -> A14 (Loss) -> C2 (Win) -> C_FINAL (Win) -> C_WINNER
+A8 (Win) -> A14 (Loss) -> C2 (Win) -> C_FINAL (Loss) -> OUT
+A8 (Win) -> A14 (Loss) -> C2 (Loss) -> OUT
+A8 (Loss) -> D5 (Win) -> D8 (Win) -> D_FINAL (Win) -> D_WINNER
+A8 (Loss) -> D5 (Win) -> D8 (Win) -> D_FINAL (Loss) -> OUT
+A8 (Loss) -> D5 (Win) -> D8 (Loss) -> OUT
+A8 (Loss) -> D5 (Loss) -> E1 (Win) -> E3 (Win) -> E_FINAL (Win) -> E_WINNER
+A8 (Loss) -> D5 (Loss) -> E1 (Win) -> E3 (Win) -> E_FINAL (Loss) -> OUT
+A8 (Loss) -> D5 (Loss) -> E1 (Win) -> E3 (Loss) -> OUT
+A8 (Loss) -> D5 (Loss) -> E1 (Loss) -> OUT
+
+TEAM 19 (Starts in A7)
+--------------------------------
+A7 (Win) -> A13 (Win) -> A17 (Win) -> A_FINAL (Win) -> CHAMPION
+A7 (Win) -> A13 (Win) -> A17 (Win) -> A_FINAL (Loss) -> A_WINNER
+A7 (Win) -> A13 (Win) -> A17 (Loss) -> B1 (Win) -> B_FINAL (Win) -> B_WINNER
+A7 (Win) -> A13 (Win) -> A17 (Loss) -> B1 (Win) -> B_FINAL (Loss) -> OUT
+A7 (Win) -> A13 (Win) -> A17 (Loss) -> B1 (Loss) -> OUT
+A7 (Win) -> A13 (Loss) -> C2 (Win) -> C_FINAL (Win) -> C_WINNER
+A7 (Win) -> A13 (Loss) -> C2 (Win) -> C_FINAL (Loss) -> OUT
+A7 (Win) -> A13 (Loss) -> C2 (Loss) -> OUT
+A7 (Loss) -> D5 (Win) -> D8 (Win) -> D_FINAL (Win) -> D_WINNER
+A7 (Loss) -> D5 (Win) -> D8 (Win) -> D_FINAL (Loss) -> OUT
+A7 (Loss) -> D5 (Win) -> D8 (Loss) -> OUT
+A7 (Loss) -> D5 (Loss) -> E1 (Win) -> E3 (Win) -> E_FINAL (Win) -> E_WINNER
+A7 (Loss) -> D5 (Loss) -> E1 (Win) -> E3 (Win) -> E_FINAL (Loss) -> OUT
+A7 (Loss) -> D5 (Loss) -> E1 (Win) -> E3 (Loss) -> OUT
+A7 (Loss) -> D5 (Loss) -> E1 (Loss) -> OUT

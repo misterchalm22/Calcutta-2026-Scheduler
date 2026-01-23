@@ -4,19 +4,23 @@
  */
 
 import { useMemo } from 'react';
-import { Card, Button, Badge } from './ui';
+import { Card, Button, Badge, SectionBadge } from './ui';
+import { MATCHES } from '../data/matches';
 import {
-    MATCHES,
     DAYS_ORDER,
     getStartingMatch,
     isTerminalState,
-    type Match
-} from '../data/matches';
+    getMatchSource,
+    getHumanizedMatchName,
+} from '../logic/matches';
+import type { Match } from '../types/matches';
 import type { Language } from '../data/i18n';
 import { translations } from '../data/i18n';
 
 interface PotentialScheduleProps {
     teamId: number;
+    teamName?: string;
+    pathHistory: Array<{ matchId: string; result: 'win' | 'loss' }>;
     lang: Language;
     onClose: () => void;
 }
@@ -26,11 +30,10 @@ interface PotentialGame {
     condition: 'definite' | 'possible';
 }
 
-/**
- * Calculate all potential games for a team, organized by day
- * Uses BFS to ensure we find ALL reachable matches
- */
-function calculatePotentialSchedule(teamId: number): Map<Match['day'], PotentialGame[]> {
+function calculatePotentialSchedule(
+    teamId: number,
+    pathHistory: Array<{ matchId: string; result: 'win' | 'loss' }>
+): Map<Match['day'], PotentialGame[]> {
     const schedule = new Map<Match['day'], PotentialGame[]>();
 
     // Initialize all days
@@ -42,8 +45,27 @@ function calculatePotentialSchedule(teamId: number): Map<Match['day'], Potential
     // Track which matches we've already added to avoid duplicates
     const addedMatches = new Set<string>();
 
-    // BFS queue: [matchId, isFirstMatch]
-    const queue: Array<[string, boolean]> = [[startingMatchId, true]];
+    // 1. Add all matches from history as DEFINITE
+    let currentId: string | undefined = startingMatchId;
+    for (const historyItem of pathHistory) {
+        if (!currentId) break;
+        const match = MATCHES[currentId];
+        if (!match) break;
+
+        const dayGames = schedule.get(match.day) || [];
+        dayGames.push({ match, condition: 'definite' });
+        schedule.set(match.day, dayGames);
+        addedMatches.add(currentId);
+
+        const nextId = historyItem.result === 'win' ? match.winNext : match.lossNext;
+        currentId = (!nextId || isTerminalState(nextId)) ? undefined : nextId;
+    }
+
+    // 2. BFS queue: [matchId, isFirstMatch]
+    // Start exploration from the match AFTER the last history item
+    if (!currentId) return sortSchedule(schedule);
+
+    const queue: Array<[string, boolean]> = [[currentId, true]];
 
     while (queue.length > 0) {
         const [matchId, isFirst] = queue.shift()!;
@@ -59,7 +81,7 @@ function calculatePotentialSchedule(teamId: number): Map<Match['day'], Potential
         const dayGames = schedule.get(match.day) || [];
         dayGames.push({
             match,
-            condition: isFirst ? 'definite' : 'possible'
+            condition: isFirst && pathHistory.length === 0 ? 'definite' : 'possible'
         });
         schedule.set(match.day, dayGames);
 
@@ -74,6 +96,10 @@ function calculatePotentialSchedule(teamId: number): Map<Match['day'], Potential
         }
     }
 
+    return sortSchedule(schedule);
+}
+
+function sortSchedule(schedule: Map<Match['day'], PotentialGame[]>) {
     // Sort games within each day by time
     schedule.forEach((games, day) => {
         games.sort((a, b) => {
@@ -89,14 +115,13 @@ function calculatePotentialSchedule(teamId: number): Map<Match['day'], Potential
         });
         schedule.set(day, games);
     });
-
     return schedule;
 }
 
-export function PotentialSchedule({ teamId, lang }: PotentialScheduleProps) {
+export function PotentialSchedule({ teamId, teamName, pathHistory, lang }: PotentialScheduleProps) {
     const t = translations[lang];
 
-    const schedule = useMemo(() => calculatePotentialSchedule(teamId), [teamId]);
+    const schedule = useMemo(() => calculatePotentialSchedule(teamId, pathHistory), [teamId, pathHistory]);
 
     const totalGames = useMemo(() => {
         let count = 0;
@@ -117,10 +142,13 @@ export function PotentialSchedule({ teamId, lang }: PotentialScheduleProps) {
     return (
         <Card className="schedule-card">
             <div className="schedule-header">
-                <h2>📅 {t.myPotentialSchedule}</h2>
-                <div className="schedule-summary">
-                    <span className="game-count">{totalGames}</span>
-                    <span className="game-label">{t.possibleGames}</span>
+                <h2>📅 {t.myPotentialSchedule}{teamName ? `: ${teamName}` : ''}</h2>
+                <div className="schedule-summary" style={{ marginTop: 'var(--space-1)' }}>
+                    <span className="game-count" style={{ fontWeight: 700 }}>{totalGames}</span>
+                    {' '}
+                    <span className="game-label" style={{ opacity: 0.8 }}>
+                        {totalGames === 1 ? (lang === 'fr' ? 'Match possible' : 'Possible Game') : t.possibleGames}
+                    </span>
                 </div>
             </div>
 
@@ -131,7 +159,10 @@ export function PotentialSchedule({ teamId, lang }: PotentialScheduleProps) {
             </p>
 
             {/* Day-by-day schedule in grid */}
-            <div className="schedule-grid">
+            <div className="schedule-grid" style={{
+                gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
+                gap: 'var(--space-6)'
+            }}>
                 {DAYS_ORDER.map(day => {
                     const games = schedule.get(day) || [];
                     if (games.length === 0) return null;
@@ -139,12 +170,14 @@ export function PotentialSchedule({ teamId, lang }: PotentialScheduleProps) {
                     const dayInfo = dayLabels[day];
 
                     return (
-                        <div key={day} className="schedule-day-card">
-                            <div className="day-header">
-                                <span className="day-name">{lang === 'fr' ? dayInfo.fr : dayInfo.en}</span>
+                        <div key={day} className="schedule-day-card" style={{ boxShadow: 'var(--shadow-md)' }}>
+                            <div className="day-header" style={{ padding: 'var(--space-4)' }}>
+                                <span className="day-name" style={{ fontSize: 'var(--font-size-base)' }}>
+                                    {lang === 'fr' ? dayInfo.fr : dayInfo.en}
+                                </span>
                                 <span className="day-date">{dayInfo.date}</span>
                             </div>
-                            <div className="day-games">
+                            <div className="day-games" style={{ padding: 'var(--space-3)' }}>
                                 {games.map(game => (
                                     <GameSlot key={game.match.id} game={game} lang={lang} />
                                 ))}
@@ -177,16 +210,28 @@ interface GameSlotProps {
 function GameSlot({ game, lang }: GameSlotProps) {
     const { match, condition } = game;
     const isDefinite = condition === 'definite';
+    const source = getMatchSource(match.id, lang);
 
     return (
         <div className={`game-slot ${isDefinite ? 'definite' : 'possible'}`}>
-            <div className="game-time">{match.time}</div>
+            <div className="flex flex-col" style={{ minWidth: '80px' }}>
+                <div className="game-time">{match.time}</div>
+                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600, marginTop: '2px' }}>
+                    {lang === 'fr' ? 'Piste' : 'Sheet'} {match.sheet}
+                </div>
+            </div>
             <div className="game-info">
-                <span className="game-id">
-                    {isDefinite ? '🎯' : '❓'} {match.id}
-                </span>
-                <Badge section={match.section}>{match.section}</Badge>
-                <span className="game-sheet">{lang === 'fr' ? 'P' : 'Sh'}{match.sheet}</span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
+                    <span className="game-id">
+                        {isDefinite ? '🎯' : '❓'} {getHumanizedMatchName(match.id)}
+                    </span>
+                    <SectionBadge section={match.section} />
+                </div>
+                {source && (
+                    <div className="text-muted" style={{ fontSize: 'var(--font-size-xs)', fontWeight: 500 }}>
+                        {source}
+                    </div>
+                )}
             </div>
         </div>
     );

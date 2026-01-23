@@ -1,38 +1,9 @@
 /**
  * Tournament bracket and match data for the 2026 Calcutta
  * SOURCE: Official PDF draw from teams-and-schedule/2026_calcutta_draw.pdf
- * 
- * Tournament dates: Monday January 26 - Sunday February 1, 2026
- * 
- * BRACKET STRUCTURE FROM PDF:
- * - A Section: Main bracket, losers drop to D or C sections
- * - B Section: Losers from A15, A16, A17 play here
- * - C Section: Losers from A11, A12, A13, A14 play here  
- * - D Section: Losers from A1-A10 play here, losers drop to E
- * - E Section: Last chance from D section losers
  */
 
-export interface Match {
-    id: string;
-    section: 'A' | 'B' | 'C' | 'D' | 'E';
-    day: 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday';
-    date: string;
-    time: string;
-    sheet: string;
-    teams?: [number, number];
-    winNext: string | null;
-    lossNext: string | null;
-    description?: string;
-}
-
-export type TerminalState =
-    | 'CHAMPION'
-    | 'A_WINNER'
-    | 'B_WINNER'
-    | 'C_WINNER'
-    | 'D_WINNER'
-    | 'E_WINNER'
-    | 'OUT';
+import { Match } from '../types/matches';
 
 export const MATCHES: Record<string, Match> = {
     // ============================================
@@ -181,7 +152,7 @@ export const MATCHES: Record<string, Match> = {
         date: 'Wednesday, January 28',
         time: '6:45 PM',
         sheet: '2',
-        winNext: 'A17',
+        winNext: 'A16',
         lossNext: 'C1',
         description: 'A Round 2'
     },
@@ -203,7 +174,7 @@ export const MATCHES: Record<string, Match> = {
         date: 'Thursday, January 29',
         time: '9:00 PM',
         sheet: '2',
-        winNext: 'A17',
+        winNext: 'A16',
         lossNext: 'C2',
         description: 'A Round 2'
     },
@@ -217,7 +188,7 @@ export const MATCHES: Record<string, Match> = {
         date: 'Friday, January 30',
         time: '6:45 PM',
         sheet: '3',
-        winNext: 'A16',
+        winNext: 'A_FINAL',
         lossNext: 'B1',
         description: 'A Semifinal'
     },
@@ -241,7 +212,7 @@ export const MATCHES: Record<string, Match> = {
         date: 'Friday, January 30',
         time: '6:45 PM',
         sheet: '1',
-        winNext: 'A16',
+        winNext: 'A_FINAL',
         lossNext: 'B1',
         description: 'A Quarterfinal'
     },
@@ -332,7 +303,7 @@ export const MATCHES: Record<string, Match> = {
         date: 'Thursday, January 29',
         time: '9:00 PM',
         sheet: '3',
-        winNext: 'D6',
+        winNext: 'D7',
         lossNext: 'E3',
         description: 'D Round 1'
     },
@@ -354,7 +325,7 @@ export const MATCHES: Record<string, Match> = {
         date: 'Tuesday, January 27',
         time: '6:45 PM',
         sheet: '3',
-        winNext: 'D7',
+        winNext: 'D6',
         lossNext: 'E2',
         description: 'D Round 1'
     },
@@ -383,21 +354,21 @@ export const MATCHES: Record<string, Match> = {
     'D6': {
         id: 'D6',
         section: 'D',
-        day: 'friday',
-        date: 'Friday, January 30',
-        time: '6:45 PM',
-        sheet: '2',
-        winNext: 'D_FINAL',
-        lossNext: 'OUT',
-        description: 'D Semifinal'
-    },
-    'D7': {
-        id: 'D7',
-        section: 'D',
         day: 'thursday',
         date: 'Thursday, January 29',
         time: '6:45 PM',
         sheet: '3',
+        winNext: 'D7',
+        lossNext: 'OUT',
+        description: 'D Quarterfinal'
+    },
+    'D7': {
+        id: 'D7',
+        section: 'D',
+        day: 'friday',
+        date: 'Friday, January 30',
+        time: '6:45 PM',
+        sheet: '2',
         winNext: 'D_FINAL',
         lossNext: 'OUT',
         description: 'D Semifinal'
@@ -496,44 +467,3 @@ export const STARTING_MATCHES: Record<number, string> = {
     18: 'A8',  // Lasalle
     19: 'A7'   // Lewis
 };
-
-export const getMatchById = (id: string): Match | undefined => MATCHES[id];
-export const getStartingMatch = (teamId: number): string | undefined => STARTING_MATCHES[teamId];
-
-export const isTerminalState = (state: string | null): state is TerminalState => {
-    return state === 'CHAMPION' ||
-        state === 'A_WINNER' ||
-        state === 'B_WINNER' ||
-        state === 'C_WINNER' ||
-        state === 'D_WINNER' ||
-        state === 'E_WINNER' ||
-        state === 'OUT';
-};
-
-export const getTerminalStateLabel = (state: TerminalState, lang: 'en' | 'fr' = 'en'): string => {
-    const labels = {
-        en: {
-            CHAMPION: '🏆 CHAMPION!',
-            A_WINNER: '🥈 A Section Runner-Up',
-            B_WINNER: '🥉 B Section Winner',
-            C_WINNER: '🏅 C Section Winner',
-            D_WINNER: '🏅 D Section Winner',
-            E_WINNER: '🏅 E Section Winner',
-            OUT: '❌ Eliminated'
-        },
-        fr: {
-            CHAMPION: '🏆 CHAMPION!',
-            A_WINNER: '🥈 Finaliste Section A',
-            B_WINNER: '🥉 Gagnant Section B',
-            C_WINNER: '🏅 Gagnant Section C',
-            D_WINNER: '🏅 Gagnant Section D',
-            E_WINNER: '🏅 Gagnant Section E',
-            OUT: '❌ Éliminé'
-        }
-    };
-    return labels[lang][state];
-};
-
-export const DAYS_ORDER: Array<Match['day']> = [
-    'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'
-];

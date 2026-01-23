@@ -78,7 +78,7 @@ function TeamRosterPreview({ teamId, lang }: TeamRosterPreviewProps) {
 
     return (
         <div className="mt-4" style={{
-            background: 'var(--bg-tertiary)',
+            background: 'var(--bg-surface-subtle)',
             borderRadius: 'var(--radius-md)',
             padding: 'var(--space-4)'
         }}>

@@ -4,7 +4,7 @@
  */
 
 import { useState, useEffect } from 'react';
-import { isWebsiteLocked } from './data/config';
+import { isWebsiteLocked, DATA_EXPIRY_DATE } from './data/config';
 import { getTeamDisplayName } from './data/teams';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { useGameState } from './hooks/useGameState';
@@ -81,132 +81,108 @@ export default function App() {
     return (
         <div>
             <DisclaimerBanner lang={lang} />
-            <LanguageSwitcher lang={lang} onChange={setLang} />
-            <Header teamName={teamName} lang={lang} />
+            <Header teamName={teamName} lang={lang}>
+                <LanguageSwitcher lang={lang} onChange={setLang} />
+            </Header>
 
             <main className="container">
-                {/* PROMINENT DATA SAVE TOGGLE - Always visible when team selected */}
-                {teamId && (
-                    <div className={`data-save-banner ${saveEnabled ? 'enabled' : 'disabled'} no-print`}>
-                        <div className="data-save-info">
-                            <div className="data-save-title">
-                                {lang === 'fr' ? 'Sauvegarde des données' : 'Data Storage'}
-                            </div>
-                            <div className="data-save-desc">
-                                {saveEnabled
-                                    ? (lang === 'fr' ? 'Vos résultats seront mémorisés' : 'Your results will be remembered')
-                                    : (lang === 'fr' ? 'Rien ne sera sauvegardé' : 'Nothing will be saved')}
-                            </div>
-                        </div>
-                        <button
-                            className={`data-save-toggle ${saveEnabled ? 'on' : 'off'}`}
-                            onClick={toggleSaveEnabled}
-                        >
-                            {saveEnabled ? 'ON' : 'OFF'}
-                        </button>
-                    </div>
-                )}
-
-                {/* Team not selected */}
+                {/* Team not selected view - logic stays the same */}
                 {!teamId && (
-                    <TeamSelector
-                        selectedTeamId={teamId}
-                        onSelectTeam={setTeamId}
-                        lang={lang}
-                    />
+                    <div style={{ maxWidth: '600px', margin: '0 auto' }}>
+                        <TeamSelector
+                            selectedTeamId={teamId}
+                            onSelectTeam={setTeamId}
+                            lang={lang}
+                        />
+                    </div>
                 )}
 
                 {/* Team selected */}
                 {teamId && (
-                    <>
-                        {/* Navigation */}
-                        <nav style={{
-                            display: 'grid',
-                            gridTemplateColumns: '1fr 1fr auto',
-                            gap: 'var(--space-2)',
-                            marginBottom: 'var(--space-4)'
-                        }} className="no-print">
-                            <Button
-                                variant={currentView === 'simulator' ? 'primary' : 'outline'}
-                                onClick={() => {
-                                    exitSimulation();
-                                    setCurrentView('simulator');
-                                }}
-                            >
-                                {t.simulator}
-                            </Button>
-                            <Button
-                                variant={currentView === 'schedule' ? 'primary' : 'outline'}
-                                onClick={() => setCurrentView('schedule')}
-                            >
-                                {t.schedule}
-                            </Button>
-                            <Button
-                                variant={currentView === 'settings' ? 'primary' : 'outline'}
-                                onClick={() => setCurrentView('settings')}
-                            >
-                                ⚙
-                            </Button>
-                        </nav>
+                    <div className="dashboard">
+                        {/* Sidebar: Primary Actions & Current Match */}
+                        <aside className="dashboard-left">
+                            <div className={`data-save-banner ${saveEnabled ? 'enabled' : 'disabled'} no-print`}>
+                                <div className="data-save-info">
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
+                                        <div className="data-save-title">
+                                            {lang === 'fr' ? 'Sauvegarde' : 'Storage'}
+                                        </div>
+                                        {saveEnabled && (
+                                            <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-success)', fontWeight: 600 }}>
+                                                • {lang === 'fr' ? 'Activé' : 'Active'}
+                                            </span>
+                                        )}
+                                    </div>
+                                    <div className="data-save-desc" style={{ marginTop: '2px' }}>
+                                        {saveEnabled
+                                            ? `${lang === 'fr' ? 'Expire le' : 'Expires'} ${new Date(DATA_EXPIRY_DATE).toLocaleDateString(lang === 'fr' ? 'fr-CA' : 'en-CA', { month: 'short', day: 'numeric' })}`
+                                            : (lang === 'fr' ? 'Rien ne sera sauvegardé' : 'Not saving results')}
+                                    </div>
+                                </div>
+                                <button
+                                    className={`data-save-toggle ${saveEnabled ? 'on' : 'off'}`}
+                                    onClick={toggleSaveEnabled}
+                                >
+                                    {saveEnabled ? 'ON' : 'OFF'}
+                                </button>
+                            </div>
 
-                        {/* Mode toggle for simulator */}
-                        {currentView === 'simulator' && (
-                            <div style={{
-                                display: 'flex',
-                                gap: 'var(--space-2)',
-                                marginBottom: 'var(--space-4)',
-                                justifyContent: 'center'
+                            <nav style={{
+                                display: 'grid',
+                                gridTemplateColumns: '1fr auto',
+                                gap: 'var(--space-2)'
                             }} className="no-print">
                                 <Button
-                                    variant={!isSimulating ? 'success' : 'outline'}
-                                    size="sm"
-                                    onClick={exitSimulation}
+                                    variant={currentView !== 'settings' ? 'primary' : 'outline'}
+                                    onClick={() => setCurrentView('simulator')}
+                                    block
                                 >
-                                    {t.trackResults}
+                                    Dashboard
                                 </Button>
                                 <Button
-                                    variant={isSimulating ? 'primary' : 'outline'}
-                                    size="sm"
-                                    onClick={startSimulation}
+                                    variant={currentView === 'settings' ? 'primary' : 'outline'}
+                                    onClick={() => setCurrentView('settings')}
                                 >
-                                    {t.whatIfMode}
+                                    ⚙
                                 </Button>
-                            </div>
-                        )}
+                            </nav>
 
-                        {/* Content */}
-                        {currentView === 'simulator' && (
-                            <MatchCard
-                                matchInfo={currentMatchInfo}
-                                terminalState={terminalState}
-                                pathHistory={pathHistory}
-                                isSimulating={isSimulating}
-                                onRecordResult={recordResult}
-                                onReset={reset}
-                                onUndo={undoLast}
-                                canUndo={canUndo}
-                                lang={lang}
-                            />
-                        )}
+                            {currentView !== 'settings' && (
+                                <MatchCard
+                                    matchInfo={currentMatchInfo}
+                                    terminalState={terminalState}
+                                    pathHistory={pathHistory}
+                                    onRecordResult={recordResult}
+                                    onReset={reset}
+                                    onUndo={undoLast}
+                                    canUndo={canUndo}
+                                    lang={lang}
+                                />
+                            )}
 
-                        {currentView === 'schedule' && (
+                            {currentView === 'settings' && (
+                                <SettingsPanel
+                                    saveEnabled={saveEnabled}
+                                    onToggleSave={toggleSaveEnabled}
+                                    onClearData={handleClearData}
+                                    onChangeTeam={handleChangeTeam}
+                                    lang={lang}
+                                />
+                            )}
+                        </aside>
+
+                        {/* Main Body: Information & Prediction */}
+                        <main className="dashboard-right">
                             <PotentialSchedule
                                 teamId={teamId}
+                                teamName={teamName}
+                                pathHistory={pathHistory}
                                 lang={lang}
                                 onClose={() => setCurrentView('simulator')}
                             />
-                        )}
-
-                        {currentView === 'settings' && (
-                            <SettingsPanel
-                                saveEnabled={saveEnabled}
-                                onToggleSave={toggleSaveEnabled}
-                                onClearData={handleClearData}
-                                onChangeTeam={handleChangeTeam}
-                                lang={lang}
-                            />
-                        )}
-                    </>
+                        </main>
+                    </div>
                 )}
             </main>
 

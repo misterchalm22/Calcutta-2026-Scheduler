@@ -4,12 +4,12 @@
  */
 
 import { useState, useCallback, useMemo } from 'react';
+import { MATCHES } from '../data/matches';
 import {
-    MATCHES,
     getStartingMatch,
     isTerminalState,
-    type TerminalState
-} from '../data/matches';
+} from '../logic/matches';
+import type { TerminalState } from '../types/matches';
 import { getTeamDisplayName } from '../data/teams';
 import type { GameResult } from './useLocalStorage';
 
@@ -85,19 +85,13 @@ export function useGameState(
     clearResults: () => void,
     removeLastResult: () => void
 ) {
-    const [isSimulating, setIsSimulating] = useState(false);
-    const [simulationHistory, setSimulationHistory] = useState<GameResult[]>([]);
-
-    // Determine which history to use (actual results or simulation)
-    const activeHistory = isSimulating ? simulationHistory : results;
-
-    // Calculate current position in bracket
+    // Calculate current position in bracket based on actual results
     const gameState = useMemo(() => {
         if (!teamId) {
             return { matchId: null, terminalState: null };
         }
-        return calculateCurrentMatch(teamId, activeHistory);
-    }, [teamId, activeHistory]);
+        return calculateCurrentMatch(teamId, results);
+    }, [teamId, results]);
 
     // Get current match info
     const currentMatchInfo = useMemo((): MatchInfo | null => {
@@ -117,49 +111,21 @@ export function useGameState(
         };
     }, [gameState.matchId, teamId]);
 
-    // Record a result (either actual or simulation)
+    // Record a result
     const recordResult = useCallback((result: 'win' | 'loss') => {
         if (!gameState.matchId) return;
+        addResult(gameState.matchId, result);
+    }, [gameState.matchId, addResult]);
 
-        if (isSimulating) {
-            setSimulationHistory(prev => [
-                ...prev,
-                { matchId: gameState.matchId!, result, timestamp: Date.now() }
-            ]);
-        } else {
-            addResult(gameState.matchId, result);
-        }
-    }, [gameState.matchId, isSimulating, addResult]);
-
-    // Start simulation mode
-    const startSimulation = useCallback(() => {
-        setIsSimulating(true);
-        setSimulationHistory([]);
-    }, []);
-
-    // Exit simulation mode
-    const exitSimulation = useCallback(() => {
-        setIsSimulating(false);
-        setSimulationHistory([]);
-    }, []);
-
-    // Reset (clears either simulation or actual results)
+    // Reset results
     const reset = useCallback(() => {
-        if (isSimulating) {
-            setSimulationHistory([]);
-        } else {
-            clearResults();
-        }
-    }, [isSimulating, clearResults]);
+        clearResults();
+    }, [clearResults]);
 
     // Undo last result
     const undoLast = useCallback(() => {
-        if (isSimulating) {
-            setSimulationHistory(prev => prev.slice(0, -1));
-        } else {
-            removeLastResult();
-        }
-    }, [isSimulating, removeLastResult]);
+        removeLastResult();
+    }, [removeLastResult]);
 
     // Get path taken so far
     const pathHistory = useMemo(() => {
@@ -168,7 +134,7 @@ export function useGameState(
         const path: Array<{ matchId: string; result: 'win' | 'loss' }> = [];
         let currentId: string | undefined = getStartingMatch(teamId);
 
-        for (const result of activeHistory) {
+        for (const result of results) {
             if (currentId) {
                 path.push({ matchId: currentId, result: result.result });
                 const match = MATCHES[currentId];
@@ -180,20 +146,17 @@ export function useGameState(
         }
 
         return path;
-    }, [teamId, activeHistory]);
+    }, [teamId, results]);
 
     return {
         currentMatchId: gameState.matchId,
         terminalState: gameState.terminalState,
         currentMatchInfo,
         pathHistory,
-        isSimulating,
         recordResult,
-        startSimulation,
-        exitSimulation,
         reset,
         undoLast,
-        canUndo: activeHistory.length > 0
+        canUndo: results.length > 0
     };
 }
 
