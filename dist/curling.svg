@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Curling stone body -->
+  <ellipse cx="50" cy="70" rx="35" ry="12" fill="#1976d2"/>
+  <ellipse cx="50" cy="55" rx="35" ry="20" fill="#42a5f5"/>
+  <ellipse cx="50" cy="50" rx="30" ry="15" fill="#1976d2"/>
+  
+  <!-- Handle -->
+  <rect x="42" y="25" width="16" height="25" rx="3" fill="#d32f2f"/>
+  <ellipse cx="50" cy="25" rx="10" ry="5" fill="#ef5350"/>
+  
+  <!-- Highlight -->
+  <ellipse cx="40" cy="48" rx="8" ry="4" fill="rgba(255,255,255,0.3)"/>
+</svg>

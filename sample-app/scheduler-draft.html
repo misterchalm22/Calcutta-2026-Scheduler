@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 Calcutta Simulator</title>
+    <style>
+        :root {
+            --primary: #d32f2f;
+            /* Curling Red */
+            --secondary: #1976d2;
+            /* Curling Blue */
+            --dark: #333;
+            --light: #f4f4f4;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--light);
+            margin: 0;
+            padding: 20px;
+            color: var(--dark);
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 0;
+            color: var(--primary);
+        }
+
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background: white;
+        }
+
+        .card {
+            background: #fff;
+            border: 2px solid var(--secondary);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .match-id {
+            font-size: 0.9em;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .match-time {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: var(--dark);
+            margin: 10px 0;
+        }
+
+        .match-detail {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+
+        .sheet-badge {
+            background: var(--dark);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.9em;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        button {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .btn-win {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .btn-loss {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .btn-reset {
+            background-color: #607d8b;
+            color: white;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .history {
+            margin-top: 30px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        .history-item {
+            font-size: 0.9em;
+            color: #666;
+            padding: 5px 0;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .path-visualizer {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 15px;
+            justify-content: center;
+        }
+
+        .path-node {
+            font-size: 0.8em;
+            padding: 2px 6px;
+            background: #eee;
+            border-radius: 4px;
+        }
+
+        .path-node.active {
+            background: var(--secondary);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>🥌 Calcutta Planner</h1>
+
+        <div class="control-group" id="teamSelectGroup">
+            <label for="teamSelect">Select Your Team:</label>
+            <select id="teamSelect" onchange="startGame()">
+                <option value="" disabled selected>Choose Team...</option>
+            </select>
+        </div>
+
+        <div id="gameView" style="display:none;">
+            <div class="path-visualizer" id="pathDisplay"></div>
+
+            <div class="card">
+                <div class="match-id" id="matchId">GAME A1</div>
+                <div class="match-time" id="matchTime">Monday 6:45 PM</div>
+                <div class="match-detail">
+                    vs <span id="opponentName">Opponent</span>
+                </div>
+                <span class="sheet-badge" id="sheetNum">Sheet 1</span>
+            </div>
+
+            <div class="actions">
+                <button class="btn-win" onclick="recordResult('win')">We WON 🏆</button>
+                <button class="btn-loss" onclick="recordResult('loss')">We LOST ❌</button>
+            </div>
+
+            <button class="btn-reset" onclick="reset()">Start Over</button>
+
+            <div class="history" id="historyLog"></div>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA ---
+        const TEAMS = {
+            1: "D'Armancourt", 2: "Michalovic (John)", 3: "Wagstaff (Ron)", 4: "Cohen",
+            5: "Read (Robbie)", 6: "Reid (Geoff)", 7: "Casey (Patrick)", 8: "Read (Sam)",
+            9: "Lesage", 10: "Boyes", 11: "Goyer", 12: "Brown", 13: "Barthakur",
+            14: "Lawton", 15: "Ekdom-Delorme", 16: "Wagstaff (Aaron)", 17: "Michalovic (Alisha)",
+            18: "Lasalle", 19: "Lewis"
+        };
+
+        // The Logic Map (Nodes)
+        // Format: [OpponentString, Time, Sheet, WinNextID, LossNextID]
+        // Note: Opponents are dynamic, so we use placeholders or specific Team IDs where known initially.
+        const MATCHES = {
+            // --- Round 1 (Monday) ---
+            "A1": { opp: "Team 15", time: "Mon 6:45 PM", sheet: "1", win: "A10", loss: "D1", teams: [1, 15] },
+            "A2": { opp: "Team 16", time: "Mon 6:45 PM", sheet: "3", win: "A11", loss: "D2", teams: [17, 16] }, // Inferred time
+            "A3": { opp: "Team 6", time: "Mon 9:00 PM", sheet: "2", win: "A11", loss: "D3", teams: [6, 7] },
+            "A4": { opp: "Team 2", time: "Mon 9:00 PM", sheet: "1", win: "A12", loss: "D3", teams: [8, 2] },
+            "A5": { opp: "Team 14", time: "Mon 6:45 PM", sheet: "1", win: "A12", loss: "D4", teams: [14, 11] }, // Correction applied
+            "A6": { opp: "Team 9", time: "Mon 6:45 PM", sheet: "2", win: "A13", loss: "D4", teams: [13, 9] },
+            "A7": { opp: "Team 5", time: "Tue 9:00 PM", sheet: "2", win: "A13", loss: "D5", teams: [19, 5] },
+            "A8": { opp: "Team 18", time: "Tue 6:45 PM", sheet: "2", win: "A14", loss: "D5", teams: [3, 18] },
+            "A9": { opp: "Team 4", time: "Mon 6:45 PM", sheet: "1", win: "A14", loss: "D1", teams: [12, 4] },
+
+            // --- A Side Round 2 ---
+            "A10": { opp: "Winner A1", time: "Tue 9:00 PM", sheet: "1", win: "A15", loss: "D1", teams: [10, "Win A1"] },
+            "A11": { opp: "Winner A2/3", time: "Thu 8:45 PM", sheet: "1", win: "A15", loss: "C1" },
+            "A12": { opp: "Winner A4/5", time: "Wed 6:45 PM", sheet: "2", win: "A17", loss: "C2" },
+            "A13": { opp: "Winner A6/7", time: "Thu 8:45 PM", sheet: "2", win: "A17", loss: "C1" },
+            "A14": { opp: "Winner A8/9", time: "Thu 9:00 PM", sheet: "2", win: "A??", loss: "C2" }, // A14 output unclear, assuming A17 logic mirror
+
+            // --- A Side Round 3 (The Merge) ---
+            "A15": { opp: "Winner A10/11", time: "Fri 6:45 PM", sheet: "3", win: "A16", loss: "C_Final" },
+            "A17": { opp: "Winner A12/13", time: "Fri 6:45 PM", sheet: "1", win: "A16", loss: "C_Final" },
+            "A16": { opp: "A-Final Semi", time: "Sat 11:00 AM", sheet: "1", win: "A_Final", loss: "Out" },
+            "A_Final": { opp: "CHAMPIONSHIP", time: "Sun 1:00 PM", sheet: "2", win: "CHAMPION", loss: "Runner Up" },
+
+            // --- D Side (First Drop) ---
+            "D1": { opp: "Loser A1/10", time: "Thu 9:00 PM", sheet: "3", win: "D7", loss: "E3" },
+            "D2": { opp: "Loser A2", time: "Tue 9:00 PM", sheet: "2", win: "D7", loss: "E2" },
+            "D3": { opp: "Loser A2/3/4", time: "Tue 6:45 PM", sheet: "3", win: "D8", loss: "E2" },
+            "D4": { opp: "Loser A5/6", time: "Wed 8:45 PM", sheet: "3", win: "D9", loss: "E1" },
+            "D5": { opp: "Loser A7/8", time: "Wed 6:45 PM", sheet: "1", win: "D9", loss: "E1" },
+
+            // --- D Side Round 2 ---
+            "D7": { opp: "Winner D1/2", time: "Fri 6:45 PM", sheet: "2", win: "D_Final", loss: "Out" },
+            "D8": { opp: "Winner D3", time: "Thu 6:45 PM", sheet: "3", win: "D_Final", loss: "Out" },
+            "D9": { opp: "Winner D4/5", time: "Fri 9:00 PM", sheet: "1", win: "D_Final", loss: "Out" },
+            "D_Final": { opp: "D FINAL", time: "Sat 1:30 PM", sheet: "2", win: "D Winner", loss: "Out" },
+
+            // --- C Side (Second Drop from A) ---
+            "C1": { opp: "Loser A11", time: "Fri 9:00 PM", sheet: "2", win: "C_Final", loss: "Out" },
+            "C2": { opp: "Loser A12", time: "Fri 9:00 PM", sheet: "3", win: "C_Final", loss: "Out" },
+            "C_Final": { opp: "C FINAL", time: "Sat 1:30 PM", sheet: "1", win: "C Winner", loss: "Out" },
+
+            // --- E Side (Last Chance) ---
+            "E1": { opp: "Loser D4/5", time: "Thu 9:00 PM", sheet: "1", win: "E3", loss: "Out" },
+            "E2": { opp: "Loser D2/3", time: "Sat 1:30 PM", sheet: "3", win: "E_Final", loss: "Out" },
+            "E3": { opp: "Winner E1", time: "Sat 11:00 AM", sheet: "3", win: "E_Final", loss: "Out" },
+            "E_Final": { opp: "E FINAL", time: "Sun 1:00 PM", sheet: "3", win: "E Winner", loss: "Out" }
+        };
+
+        // Starting points for teams
+        const STARTING_MATCHES = {
+            1: "A1", 15: "A1",
+            17: "A2", 16: "A2",
+            6: "A3", 7: "A3",
+            8: "A4", 2: "A4",
+            14: "A5", 11: "A5",
+            13: "A6", 9: "A6",
+            19: "A7", 5: "A7",
+            3: "A8", 18: "A8",
+            12: "A9", 4: "A9",
+            10: "A10"
+        };
+
+        let currentMatchId = null;
+        let myTeamId = null;
+        let history = [];
+
+        // --- INIT ---
+        function init() {
+            const select = document.getElementById('teamSelect');
+            const sortedIds = Object.keys(TEAMS).sort((a, b) => parseInt(a) - parseInt(b));
+
+            sortedIds.forEach(id => {
+                const opt = document.createElement('option');
+                opt.value = id;
+                opt.text = `Team ${id}: ${TEAMS[id]}`;
+                select.appendChild(opt);
+            });
+        }
+
+        // --- LOGIC ---
+        function startGame() {
+            myTeamId = document.getElementById('teamSelect').value;
+            if (!myTeamId) return;
+
+            currentMatchId = STARTING_MATCHES[myTeamId];
+            history = [];
+
+            document.getElementById('teamSelectGroup').style.display = 'none';
+            document.getElementById('gameView').style.display = 'block';
+
+            renderCard();
+            renderHistory();
+        }
+
+        function recordResult(result) {
+            if (!currentMatchId) return;
+
+            const matchData = MATCHES[currentMatchId];
+            const nextId = result === 'win' ? matchData.win : matchData.loss;
+
+            // Log history
+            history.push({
+                id: currentMatchId,
+                result: result === 'win' ? "WON" : "LOST",
+                time: matchData.time
+            });
+
+            // Check for end of tournament
+            if (nextId === "Out" || nextId === "CHAMPION" || nextId.includes("Winner")) {
+                alert(`Tournament End: ${nextId}`);
+                return;
+            }
+
+            currentMatchId = nextId;
+            renderCard();
+            renderHistory();
+        }
+
+        function reset() {
+            document.getElementById('teamSelectGroup').style.display = 'block';
+            document.getElementById('gameView').style.display = 'none';
+            document.getElementById('teamSelect').value = "";
+        }
+
+        function renderCard() {
+            const match = MATCHES[currentMatchId];
+            if (!match) {
+                alert("Schedule path unclear from here! Check wall chart.");
+                return;
+            }
+
+            document.getElementById('matchId').innerText = `MATCH ${currentMatchId}`;
+            document.getElementById('matchTime').innerText = match.time;
+            document.getElementById('sheetNum').innerText = `Sheet ${match.sheet}`;
+
+            // Dynamic Opponent Logic
+            let opponentText = match.opp;
+            if (match.teams) {
+                // If this is a first round match, show the specific name
+                const oppId = match.teams.find(id => id != myTeamId);
+                if (oppId && TEAMS[oppId]) {
+                    opponentText = `Team ${oppId} (${TEAMS[oppId]})`;
+                }
+            }
+            document.getElementById('opponentName').innerText = opponentText;
+        }
+
+        function renderHistory() {
+            const container = document.getElementById('historyLog');
+            container.innerHTML = "<strong>Path Taken:</strong><br>";
+
+            const pathDisplay = document.getElementById('pathDisplay');
+            pathDisplay.innerHTML = "";
+
+            history.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'history-item';
+                div.innerText = `${item.result} Match ${item.id} (${item.time})`;
+                container.appendChild(div);
+
+                const node = document.createElement('span');
+                node.className = 'path-node';
+                node.innerText = item.id;
+                pathDisplay.appendChild(node);
+            });
+
+            // Add current
+            const current = document.createElement('span');
+            current.className = 'path-node active';
+            current.innerText = currentMatchId;
+            pathDisplay.appendChild(current);
+        }
+
+        init();
+    </script>
+
+</body>
+
+</html>
