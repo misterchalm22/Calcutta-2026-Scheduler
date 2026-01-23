@@ -28,12 +28,14 @@ export interface MatchInfo {
     section: string;
     description?: string;
     opponentDisplay: string;
+    isFixed: boolean;
+    opponentId?: number;
 }
 
 /**
  * Get the opponent display name for a match
  */
-const getOpponentDisplay = (matchId: string, teamId: number): string => {
+const getOpponentDisplay = (matchId: string, teamId: number, selections: Record<string, number> = {}): string => {
     const match = MATCHES[matchId];
     if (!match) return 'Unknown';
 
@@ -42,6 +44,11 @@ const getOpponentDisplay = (matchId: string, teamId: number): string => {
         if (opponentId) {
             return getTeamDisplayName(opponentId);
         }
+    }
+
+    // Check if user has selected an opponent for this match
+    if (selections[matchId]) {
+        return getTeamDisplayName(selections[matchId]);
     }
 
     // Later rounds do not have concrete opponents yet
@@ -83,7 +90,8 @@ export function useGameState(
     results: GameResult[],
     addResult: (matchId: string, result: 'win' | 'loss') => void,
     clearResults: () => void,
-    removeLastResult: () => void
+    removeLastResult: () => void,
+    opponentSelections: Record<string, number> = {}
 ) {
     // Derive current bracket position from recorded results
     const gameState = useMemo(() => {
@@ -107,9 +115,23 @@ export function useGameState(
             sheet: match.sheet,
             section: match.section,
             description: match.description,
-            opponentDisplay: getOpponentDisplay(match.id, teamId)
+            opponentDisplay: getOpponentDisplay(match.id, teamId, opponentSelections),
+            // Calculate opponentId if it exists (either fixed or selected)
+            opponentId: (() => {
+                // 1. Check fixed teams
+                if (match.teams) {
+                    const opId = match.teams.find(id => id !== teamId && id !== undefined);
+                    if (opId) return opId;
+                }
+                // 2. Check selection
+                if (opponentSelections[match.id]) {
+                    return opponentSelections[match.id];
+                }
+                return undefined;
+            })(),
+            isFixed: !!match.teams && match.teams.length === 2 && match.teams.every(t => t !== undefined)
         };
-    }, [gameState.matchId, teamId]);
+    }, [gameState.matchId, teamId, opponentSelections]);
 
     // Persist a win/loss for the current match
     const recordResult = useCallback((result: 'win' | 'loss') => {

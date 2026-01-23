@@ -51,7 +51,9 @@ export default function App() {
         removeLastResult,
         clearResults,
         toggleSaveEnabled,
-        clearAllData
+        clearAllData,
+        setOpponentSelection,
+        opponentSelections
     } = useLocalStorage();
 
     const {
@@ -62,7 +64,7 @@ export default function App() {
         reset,
         undoLast,
         canUndo
-    } = useGameState(teamId, results, addResult, clearResults, removeLastResult);
+    } = useGameState(teamId, results, addResult, clearResults, removeLastResult, opponentSelections);
 
     const handleChangeTeam = () => {
         setTeamId(null);
@@ -157,6 +159,8 @@ export default function App() {
                                     onUndo={undoLast}
                                     canUndo={canUndo}
                                     lang={lang}
+                                    opponentSelection={opponentSelections[currentMatchInfo?.id || '']}
+                                    onSelectOpponent={setOpponentSelection}
                                 />
                             )}
 
@@ -179,6 +183,8 @@ export default function App() {
                                 pathHistory={pathHistory}
                                 lang={lang}
                                 onClose={() => setCurrentView('simulator')}
+                                opponentSelections={opponentSelections}
+                                onSelectOpponent={setOpponentSelection}
                             />
                         </main>
                     </div>

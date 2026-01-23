@@ -9,3 +9,5 @@ export { DisclaimerBanner } from './DisclaimerBanner';
 export { Header } from './Header';
 export { LanguageSwitcher } from './LanguageSwitcher';
 export { EmptyState } from './EmptyState';
+export { Tooltip } from './Tooltip';
+

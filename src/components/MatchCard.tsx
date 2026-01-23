@@ -10,6 +10,8 @@ import { getTerminalStateLabel, getMatchSource, getHumanizedMatchName } from '..
 import type { Language } from '../data/i18n';
 import { translations } from '../data/i18n';
 
+import { OpponentSelector } from './OpponentSelector';
+
 interface MatchCardProps {
     matchInfo: MatchInfo | null;
     terminalState: TerminalState | null;
@@ -19,6 +21,8 @@ interface MatchCardProps {
     onUndo: () => void;
     canUndo: boolean;
     lang: Language;
+    opponentSelection?: number;
+    onSelectOpponent: (matchId: string, teamId: number | null) => void;
 }
 
 export function MatchCard({
@@ -29,7 +33,9 @@ export function MatchCard({
     onReset,
     onUndo,
     canUndo,
-    lang
+    lang,
+    opponentSelection,
+    onSelectOpponent
 }: MatchCardProps) {
     const t = translations[lang];
 
@@ -58,6 +64,23 @@ export function MatchCard({
             </Card>
         );
     }
+
+    // Determine if the opponents are fixed (from match.teams in data)
+    // MatchInfo doesn't explicitly tell us if it's fixed, but we can infer it.
+    // If the opponent display name was derived from static data (not selection/description), it's fixed.
+    // Actually simpler: we can check MATCHES data by ID.
+    // But we don't want to import MATCHES here if we can avoid it.
+    // However, OpponentSelector takes an isFixed prop.
+    // Let's assume matches with 'teams' property are fixed.
+    // We'll perform a quick check using the OpponentSelector logic by passing !matchInfo.isFixed
+    // BUT we need to know that from parent or check the data.
+    // Since we are inside the component view, let's just make OpponentSelector robust or...
+    // Wait, OpponentSelector displays "Fixed Match" if isFixed=true.
+    // We want to replace the big "vs XYZ" text with the selector if it's NOT fixed.
+
+    // We should probably pass `isFixed` on `MatchInfo`?
+    // Let's check `useGameState`. It returns `MatchInfo`.
+    // I can update `MatchInfo` to include `isFixed` or `hasFixedOpponent`.
 
     return (
         <Card>
@@ -90,8 +113,16 @@ export function MatchCard({
                     {matchInfo.time}
                 </div>
 
-                <div className="match-opponent" style={{ fontSize: '1.25rem', marginBottom: 'var(--space-6)' }}>
-                    {t.vs} <strong style={{ color: 'var(--color-primary)' }}>{matchInfo.opponentDisplay}</strong>
+                <div className="match-opponent" style={{ fontSize: '1.25rem', marginBottom: 'var(--space-6)', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+                    <div style={{ marginRight: '8px' }}>{t.vs}</div>
+                    <OpponentSelector
+                        matchId={matchInfo.id}
+                        selectedTeamId={matchInfo.isFixed ? matchInfo.opponentId : opponentSelection}
+                        isFixed={matchInfo.isFixed}
+                        onSelect={onSelectOpponent}
+                        lang={lang}
+                        fixedLabel={matchInfo.opponentDisplay}
+                    />
                 </div>
 
                 <div className="flex gap-4 justify-center">

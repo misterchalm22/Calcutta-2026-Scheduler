@@ -4,16 +4,17 @@
  */
 
 import { useMemo } from 'react';
-import { Card, Button, SectionBadge } from './ui';
-import { DAYS_ORDER, getMatchSource, getHumanizedMatchName } from '../logic/matches';
+import { Card, Button } from './ui';
+import { DAYS_ORDER } from '../logic/matches';
 import type { Match } from '../types/matches';
 import type { Language } from '../data/i18n';
 import { translations } from '../data/i18n';
 import {
     calculatePotentialSchedule,
-    type MatchResult,
-    type PotentialGame
+    type MatchResult
 } from '../logic/potentialSchedule';
+
+import { GameSlot } from './GameSlot';
 
 interface PotentialScheduleProps {
     teamId: number;
@@ -21,9 +22,18 @@ interface PotentialScheduleProps {
     pathHistory: MatchResult[];
     lang: Language;
     onClose: () => void;
+    opponentSelections: Record<string, number>;
+    onSelectOpponent: (matchId: string, teamId: number | null) => void;
 }
 
-export function PotentialSchedule({ teamId, teamName, pathHistory, lang }: PotentialScheduleProps) {
+export function PotentialSchedule({
+    teamId,
+    teamName,
+    pathHistory,
+    lang,
+    opponentSelections,
+    onSelectOpponent
+}: PotentialScheduleProps) {
     const t = translations[lang];
 
     const schedule = useMemo(() => calculatePotentialSchedule(teamId, pathHistory), [teamId, pathHistory]);
@@ -46,14 +56,23 @@ export function PotentialSchedule({ teamId, teamName, pathHistory, lang }: Poten
 
     return (
         <Card className="schedule-card">
+            {/* Header section with instructions */}
             <div className="schedule-header">
                 <h2>📅 {t.myPotentialSchedule}{teamName ? `: ${teamName}` : ''}</h2>
-                <div className="schedule-summary" style={{ marginTop: 'var(--space-1)' }}>
-                    <span className="game-count" style={{ fontWeight: 700 }}>{totalGames}</span>
-                    {' '}
-                    <span className="game-label" style={{ opacity: 0.8 }}>
-                        {totalGames === 1 ? (lang === 'fr' ? 'Match possible' : 'Possible Game') : t.possibleGames}
-                    </span>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
+                    <div className="schedule-summary" style={{ marginTop: 'var(--space-1)' }}>
+                        <span className="game-count" style={{ fontWeight: 700 }}>{totalGames}</span>
+                        {' '}
+                        <span className="game-label" style={{ opacity: 0.8 }}>
+                            {totalGames === 1 ? (lang === 'fr' ? 'Match possible' : 'Possible Game') : t.possibleGames}
+                        </span>
+                    </div>
+                    {/* Guidance Tooltip Icon */}
+                    <div className="text-muted" style={{ fontSize: '0.9em' }}>
+                        ℹ️ {lang === 'fr'
+                            ? 'Cliquez sur "Choisir adversaire" pour personnaliser votre horaire.'
+                            : 'Click "Select opponent" to customize your schedule.'}
+                    </div>
                 </div>
             </div>
 
@@ -84,7 +103,14 @@ export function PotentialSchedule({ teamId, teamName, pathHistory, lang }: Poten
                             </div>
                             <div className="day-games" style={{ padding: 'var(--space-3)' }}>
                                 {games.map(game => (
-                                    <GameSlot key={game.match.id} game={game} lang={lang} />
+                                    <GameSlot
+                                        key={game.match.id}
+                                        game={game}
+                                        lang={lang}
+                                        opponentSelection={opponentSelections[game.match.id]}
+                                        onSelectOpponent={onSelectOpponent}
+                                        myTeamId={teamId}
+                                    />
                                 ))}
                             </div>
                         </div>
@@ -119,40 +145,5 @@ export function PotentialSchedule({ teamId, teamName, pathHistory, lang }: Poten
                 🖨️
             </button>
         </Card>
-    );
-}
-
-interface GameSlotProps {
-    game: PotentialGame;
-    lang: Language;
-}
-
-function GameSlot({ game, lang }: GameSlotProps) {
-    const { match, condition } = game;
-    const isDefinite = condition === 'definite';
-    const source = getMatchSource(match.id, lang);
-
-    return (
-        <div className={`game-slot ${isDefinite ? 'definite' : 'possible'}`}>
-            <div className="flex flex-col" style={{ minWidth: '80px' }}>
-                <div className="game-time">{match.time}</div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600, marginTop: '2px' }}>
-                    {lang === 'fr' ? 'Piste' : 'Sheet'} {match.sheet}
-                </div>
-            </div>
-            <div className="game-info">
-                <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
-                    <span className="game-id">
-                        {isDefinite ? '🎯' : '❓'} {getHumanizedMatchName(match.id)}
-                    </span>
-                    <SectionBadge section={match.section} />
-                </div>
-                {source && (
-                    <div className="text-muted" style={{ fontSize: 'var(--font-size-xs)', fontWeight: 500 }}>
-                        {source}
-                    </div>
-                )}
-            </div>
-        </div>
     );
 }

@@ -77,7 +77,7 @@ export function calculatePotentialSchedule(
         const dayGames = schedule.get(match.day) || [];
         dayGames.push({
             match,
-            condition: isFirst && pathHistory.length === 0 ? 'definite' : 'possible'
+            condition: isFirst ? 'definite' : 'possible'
         });
         schedule.set(match.day, dayGames);
 

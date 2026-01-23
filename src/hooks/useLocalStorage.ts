@@ -17,6 +17,7 @@ export interface GameResult {
 export interface StoredData {
     teamId: number | null;
     results: GameResult[];
+    opponentSelections?: Record<string, number>;
     savedAt: number;
     saveEnabled: boolean;
 }
@@ -24,6 +25,7 @@ export interface StoredData {
 const DEFAULT_DATA: StoredData = {
     teamId: null,
     results: [],
+    opponentSelections: {},
     savedAt: Date.now(),
     saveEnabled: true
 };
@@ -120,6 +122,24 @@ export function useLocalStorage() {
         });
     }, []);
 
+    const setOpponentSelection = useCallback((matchId: string, teamId: number | null) => {
+        setData(prev => {
+            const currentSelections = prev.opponentSelections || {};
+            if (teamId === null) {
+                const { [matchId]: _, ...rest } = currentSelections;
+                return { ...prev, opponentSelections: rest };
+            }
+            return {
+                ...prev,
+                opponentSelections: { ...currentSelections, [matchId]: teamId }
+            };
+        });
+    }, []);
+
+    const clearOpponentSelections = useCallback(() => {
+        setData(prev => ({ ...prev, opponentSelections: {} }));
+    }, []);
+
     const clearAllData = useCallback(() => {
         clearStoredData();
         setData(DEFAULT_DATA);
@@ -128,11 +148,14 @@ export function useLocalStorage() {
     return {
         teamId: data.teamId,
         results: data.results,
+        opponentSelections: data.opponentSelections || {},
         saveEnabled: data.saveEnabled,
         setTeamId,
         addResult,
         removeLastResult,
         clearResults,
+        setOpponentSelection,
+        clearOpponentSelections,
         toggleSaveEnabled,
         clearAllData
     };

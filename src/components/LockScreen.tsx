@@ -26,7 +26,7 @@ export function LockScreen({ lang }: LockScreenProps) {
                 {t.lockedOn}: {formatFullDate(WEBSITE_LOCKOUT_DATE, lang)}
             </p>
             <p className="mt-6">
-                <a href="https://www.baiedurfecurling.ca" target="_blank" rel="noopener noreferrer">
+                <a href="https://bdcc.ca" target="_blank" rel="noopener noreferrer">
                     {t.visitClub} →
                 </a>
             </p>
