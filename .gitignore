@@ -88,7 +88,7 @@ typings/
 .dynamodb/
 
 # Firebase cache
-.firebase
+.firebase/
 
 # Test results
-test-results
+test-results/
