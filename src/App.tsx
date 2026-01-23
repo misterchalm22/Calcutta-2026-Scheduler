@@ -10,6 +10,7 @@ import { useLocalStorage } from './hooks/useLocalStorage';
 import { useGameState } from './hooks/useGameState';
 import type { Language } from './data/i18n';
 import { translations } from './data/i18n';
+import { useTheme } from './hooks/useTheme';
 
 // UI components
 import { Header, DisclaimerBanner, Button, LanguageSwitcher } from './components/ui';
@@ -22,6 +23,7 @@ import { LockScreen } from './components/LockScreen';
 type View = 'simulator' | 'schedule' | 'settings';
 
 export default function App() {
+    const { theme, toggleTheme } = useTheme();
     const [currentView, setCurrentView] = useState<View>('simulator');
     const [lang, setLang] = useState<Language>(() => {
         const saved = localStorage.getItem('calcutta-lang');
@@ -78,7 +80,7 @@ export default function App() {
     return (
         <div>
             <DisclaimerBanner lang={lang} />
-            <Header teamName={teamName} lang={lang}>
+            <Header teamName={teamName} lang={lang} theme={theme} onToggleTheme={toggleTheme}>
                 <LanguageSwitcher lang={lang} onChange={setLang} />
             </Header>
 
