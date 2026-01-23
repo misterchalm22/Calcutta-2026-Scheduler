@@ -10,6 +10,7 @@ import {
 } from '../data/config';
 import type { Language } from '../data/i18n';
 import { translations } from '../data/i18n';
+import { formatFullDate } from '../utils/date';
 
 interface SettingsPanelProps {
     saveEnabled: boolean;
@@ -27,15 +28,6 @@ export function SettingsPanel({
     lang
 }: SettingsPanelProps) {
     const t = translations[lang];
-
-    const formatDate = (date: Date) => {
-        return date.toLocaleDateString(lang === 'fr' ? 'fr-CA' : 'en-CA', {
-            weekday: 'long',
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric'
-        });
-    };
 
     return (
         <Card className="mt-4">
@@ -76,12 +68,12 @@ export function SettingsPanel({
                 }}>
                     <div>
                         <strong>📅 {t.siteAvailable}:</strong>
-                        <div className="text-muted">{formatDate(WEBSITE_LOCKOUT_DATE)}</div>
+                        <div className="text-muted">{formatFullDate(WEBSITE_LOCKOUT_DATE, lang)}</div>
                     </div>
                     {saveEnabled && (
                         <div>
                             <strong>🗑️ {t.dataWillExpire}:</strong>
-                            <div className="text-muted">{formatDate(DATA_EXPIRY_DATE)}</div>
+                            <div className="text-muted">{formatFullDate(DATA_EXPIRY_DATE, lang)}</div>
                         </div>
                     )}
                 </div>

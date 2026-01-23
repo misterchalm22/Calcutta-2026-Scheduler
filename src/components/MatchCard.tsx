@@ -5,7 +5,7 @@
 
 import { Card, Button, SectionBadge, PathNode } from './ui';
 import type { MatchInfo } from '../hooks/useGameState';
-import type { TerminalState, Match } from '../types/matches';
+import type { TerminalState } from '../types/matches';
 import { getTerminalStateLabel, getMatchSource, getHumanizedMatchName } from '../logic/matches';
 import type { Language } from '../data/i18n';
 import { translations } from '../data/i18n';
@@ -14,6 +14,7 @@ interface MatchCardProps {
     matchInfo: MatchInfo | null;
     terminalState: TerminalState | null;
     pathHistory: Array<{ matchId: string; result: 'win' | 'loss' }>;
+    onRecordResult: (result: 'win' | 'loss') => void;
     onReset: () => void;
     onUndo: () => void;
     canUndo: boolean;

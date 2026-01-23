@@ -56,10 +56,7 @@ export default function App() {
         terminalState,
         currentMatchInfo,
         pathHistory,
-        isSimulating,
         recordResult,
-        startSimulation,
-        exitSimulation,
         reset,
         undoLast,
         canUndo

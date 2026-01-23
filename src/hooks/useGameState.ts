@@ -3,7 +3,7 @@
  * Separates game logic from UI components
  */
 
-import { useState, useCallback, useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { MATCHES } from '../data/matches';
 import {
     getStartingMatch,

@@ -6,6 +6,7 @@
 import { WEBSITE_LOCKOUT_DATE } from '../data/config';
 import type { Language } from '../data/i18n';
 import { translations } from '../data/i18n';
+import { formatFullDate } from '../utils/date';
 
 interface LockScreenProps {
     lang: Language;
@@ -13,15 +14,6 @@ interface LockScreenProps {
 
 export function LockScreen({ lang }: LockScreenProps) {
     const t = translations[lang];
-
-    const formatDate = (date: Date) => {
-        return date.toLocaleDateString(lang === 'fr' ? 'fr-CA' : 'en-CA', {
-            weekday: 'long',
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric'
-        });
-    };
 
     return (
         <div className="lock-screen">
@@ -31,7 +23,7 @@ export function LockScreen({ lang }: LockScreenProps) {
                 {t.lockScreenDesc}
             </p>
             <p className="text-muted mt-4 text-sm">
-                {t.lockedOn}: {formatDate(WEBSITE_LOCKOUT_DATE)}
+                {t.lockedOn}: {formatFullDate(WEBSITE_LOCKOUT_DATE, lang)}
             </p>
             <p className="mt-6">
                 <a href="https://www.baiedurfecurling.ca" target="_blank" rel="noopener noreferrer">
