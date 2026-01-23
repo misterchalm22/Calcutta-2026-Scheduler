@@ -1,6 +1,10 @@
 /**
  * Custom hook for game/bracket navigation state
  * Separates game logic from UI components
+ *
+ * TODO: Refactor this file.
+ * - Extract pure logic functions (`calculateCurrentMatch`, `getOpponentDisplay`, `getAllPossiblePaths`) to `src/logic/`.
+ * - Keep this hook focused on state management and React integration.
  */
 
 import { useCallback, useMemo } from 'react';

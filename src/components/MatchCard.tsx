@@ -1,6 +1,9 @@
 /**
  * Match Card Component
  * Displays current match information and action buttons
+ *
+ * TODO: Refactor this file. It contains multiple components (MatchCard, PathDisplay, TerminalStateCard)
+ * that should be split into their own files. Separation of concerns is needed here.
  */
 
 import { Card, Button, SectionBadge, PathNode } from './ui';
