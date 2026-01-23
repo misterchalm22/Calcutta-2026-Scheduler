@@ -1,6 +1,12 @@
 /**
  * Main Application Component
  * Orchestrates the tournament scheduler app - Bilingual (EN/FR)
+ *
+ * TODO: Refactor this file.
+ * - Decompose this component. It handles too many concerns (Routing, Layout, State Initialization).
+ * - Move layout structure to a `Layout` component.
+ * - Move context providers (Theme, Language) to a wrapper or `index.tsx`.
+ * - Consider using a proper Router if navigation complexity increases.
  */
 
 import { useState, useEffect } from 'react';
