@@ -1,16 +1,11 @@
-import type { CSSProperties, ReactNode } from 'react';
+import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
-interface ButtonProps {
+type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
     children: ReactNode;
-    onClick?: () => void;
     variant?: 'primary' | 'secondary' | 'success' | 'danger' | 'outline';
     size?: 'sm' | 'md' | 'lg';
     block?: boolean;
-    disabled?: boolean;
-    className?: string;
-    type?: 'button' | 'submit' | 'reset';
-    style?: CSSProperties;
-}
+};
 
 export function Button({
     children,

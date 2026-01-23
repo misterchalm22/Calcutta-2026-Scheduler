@@ -636,6 +636,12 @@ label {
   box-shadow: var(--shadow-sm);
 }
 
+.data-save-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
 .data-save-banner.enabled {
   background: var(--color-success-dim);
   border-color: var(--color-success);
@@ -743,6 +749,12 @@ label {
   color: var(--text-muted);
 }
 
+.calendar-export-hint {
+  display: grid;
+  gap: 2px;
+  line-height: 1.2;
+}
+
 /* Disclaimer */
 .disclaimer {
   background: var(--color-primary-dark);
@@ -751,6 +763,33 @@ label {
   font-size: var(--font-size-xs);
   padding: var(--space-2);
   text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  transition: padding var(--transition-fast), font-size var(--transition-fast);
+}
+
+.disclaimer-short {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .disclaimer-compact {
+    padding: var(--space-1) var(--space-2);
+    font-size: 0.75rem;
+  }
+
+  .disclaimer-compact .disclaimer-long {
+    display: none;
+  }
+
+  .disclaimer-compact .disclaimer-short {
+    display: inline;
+  }
+
+  .calendar-export-hint {
+    font-size: 0.7rem;
+  }
 }
 
 /* Print Styles */

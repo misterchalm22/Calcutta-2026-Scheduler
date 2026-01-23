@@ -11,8 +11,10 @@ import type { Language } from '../data/i18n';
 import { translations } from '../data/i18n';
 import {
     calculatePotentialSchedule,
-    type MatchResult
+    type MatchResult,
+    type PotentialGame
 } from '../logic/potentialSchedule';
+import { buildCalendarIcs, downloadCalendarIcs, getCalendarFileName } from '../utils/calendar';
 
 import { GameSlot } from './GameSlot';
 
@@ -43,6 +45,11 @@ export function PotentialSchedule({
         schedule.forEach(games => count += games.length);
         return count;
     }, [schedule]);
+    const calendarGames = useMemo(() => {
+        const flattened: PotentialGame[] = [];
+        schedule.forEach(games => flattened.push(...games));
+        return flattened;
+    }, [schedule]);
 
     const dayLabels: Record<Match['day'], { en: string; fr: string; date: string }> = {
         monday: { en: 'Monday', fr: 'Lundi', date: 'January 26' },
@@ -52,6 +59,18 @@ export function PotentialSchedule({
         friday: { en: 'Friday', fr: 'Vendredi', date: 'January 30' },
         saturday: { en: 'Saturday', fr: 'Samedi', date: 'January 31' },
         sunday: { en: 'Sunday', fr: 'Dimanche', date: 'February 1' }
+    };
+
+    const handleDownloadCalendar = () => {
+        if (calendarGames.length === 0) return;
+        const icsContent = buildCalendarIcs(calendarGames, {
+            teamId,
+            teamName,
+            opponentSelections,
+            lang
+        });
+        const filename = getCalendarFileName({ teamId, teamName });
+        downloadCalendarIcs(icsContent, filename);
     };
 
     return (
@@ -121,7 +140,14 @@ export function PotentialSchedule({
                 <span>❓ {lang === 'fr' ? 'Possible' : 'Possible'}</span>
             </div>
 
-            <div className="no-print mt-4">
+            <div className="no-print mt-4" style={{ display: 'grid', gap: 'var(--space-2)' }}>
+                <Button variant="secondary" block onClick={handleDownloadCalendar} disabled={totalGames === 0}>
+                    📆 {t.calendarExport}
+                </Button>
+                <div className="calendar-export-hint text-xs text-muted">
+                    <div>{t.calendarExportHintPrimary}</div>
+                    <div>{t.calendarExportHintSecondary}</div>
+                </div>
                 <Button variant="secondary" block onClick={() => window.print()}>
                     🖨️ {lang === 'fr' ? 'Imprimer / Sauvegarder PDF' : 'Print / Save as PDF'}
                 </Button>

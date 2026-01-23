@@ -121,33 +121,24 @@ export default function App() {
                                             : (lang === 'fr' ? 'Rien ne sera sauvegardé' : 'Not saving results')}
                                     </div>
                                 </div>
-                                <button
-                                    className={`data-save-toggle ${saveEnabled ? 'on' : 'off'}`}
-                                    onClick={toggleSaveEnabled}
-                                >
-                                    {saveEnabled ? 'ON' : 'OFF'}
-                                </button>
+                                <div className="data-save-actions">
+                                    <button
+                                        className={`data-save-toggle ${saveEnabled ? 'on' : 'off'}`}
+                                        onClick={toggleSaveEnabled}
+                                    >
+                                        {saveEnabled ? 'ON' : 'OFF'}
+                                    </button>
+                                    <Button
+                                        variant={currentView === 'settings' ? 'primary' : 'outline'}
+                                        size="sm"
+                                        onClick={() => setCurrentView(currentView === 'settings' ? 'simulator' : 'settings')}
+                                        aria-label={lang === 'fr' ? 'Paramètres' : 'Settings'}
+                                        title={lang === 'fr' ? 'Paramètres' : 'Settings'}
+                                    >
+                                        ⚙
+                                    </Button>
+                                </div>
                             </div>
-
-                            <nav style={{
-                                display: 'grid',
-                                gridTemplateColumns: '1fr auto',
-                                gap: 'var(--space-2)'
-                            }} className="no-print">
-                                <Button
-                                    variant={currentView !== 'settings' ? 'primary' : 'outline'}
-                                    onClick={() => setCurrentView('simulator')}
-                                    block
-                                >
-                                    Dashboard
-                                </Button>
-                                <Button
-                                    variant={currentView === 'settings' ? 'primary' : 'outline'}
-                                    onClick={() => setCurrentView('settings')}
-                                >
-                                    ⚙
-                                </Button>
-                            </nav>
 
                             {currentView !== 'settings' && (
                                 <MatchCard

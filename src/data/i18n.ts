@@ -13,8 +13,9 @@ export const translations = {
         clubSubtitle: "Baie d'Urfe Curling Club • 2026",
 
         // Disclaimer
-        disclaimerTitle: 'Scheduling Tool Only',
-        disclaimerText: 'This app helps with planning. Official results are maintained by tournament organizers.',
+        disclaimerTitle: 'Personal Scheduling Tool Only',
+        disclaimerText: 'This app is provided to help plan your week. The schedule shown here may be wrong; BDCC maintains the official dates and times. Contact Travis Chalmers if there are errors with the match schedules.',
+        disclaimerCompact: 'Personal Scheduling Tool Only - Unofficial',
 
         // Team Selector
         welcome: 'Welcome!',
@@ -65,6 +66,13 @@ export const translations = {
         definiteGame: 'Definite Game',
         possibleGame: 'Possible Game',
         potentialTimes: 'Potential Times',
+        calendarExport: 'Add to Calendar (.ics)',
+        calendarExportHintPrimary: 'Possible games export as free; confirmed games export as busy.',
+        calendarExportHintSecondary: 'Re-import updates existing events but does not remove games you did not play.',
+        calendarStatus: 'Status',
+        calendarConfirmed: 'Confirmed',
+        calendarTentative: 'Tentative',
+        calendarOpponent: 'Opponent',
 
         // Days
         monday: 'Monday',
@@ -90,7 +98,7 @@ export const translations = {
 
         // Lock Screen
         tournamentConcluded: 'Tournament Concluded',
-        lockScreenDesc: 'The 2026 Calcutta tournament has ended and this scheduling tool is no longer available.',
+        lockScreenDesc: 'The 2026 Calcutta tournament has ended. This app was provided to help plan your week, and the schedule shown here may be incorrect; refer to the official schedule for game dates, times, and sheets.',
         lockedOn: 'Website locked on',
         visitClub: 'Visit Baie d\'Urfe Curling Club',
 
@@ -105,8 +113,9 @@ export const translations = {
         clubSubtitle: "Club de curling de Baie-d'Urfé • 2026",
 
         // Disclaimer
-        disclaimerTitle: 'Outil de planification seulement',
-        disclaimerText: 'Cette application aide à la planification. Les résultats officiels sont maintenus par les organisateurs du tournoi.',
+        disclaimerTitle: 'Outil de planification personelle seulement',
+        disclaimerText: 'Cette application est fournie pour aider à planifier votre semaine. L\'horaire affiché ici peut être inexact; le BDCC maintient les dates et heures officielles. Contactez Travis Chalmers s\'il y a des erreurs dans les horaires des matchs.',
+        disclaimerCompact: 'Outil personnel de planification seulement - non officiel',
 
         // Team Selector
         welcome: 'Bienvenue!',
@@ -157,6 +166,13 @@ export const translations = {
         definiteGame: 'Match confirmé',
         possibleGame: 'Match possible',
         potentialTimes: 'Heures possibles',
+        calendarExport: 'Ajouter au calendrier (.ics)',
+        calendarExportHintPrimary: 'Les matchs possibles sont libres; les matchs confirmés sont occupés.',
+        calendarExportHintSecondary: 'Réimporter met à jour les événements existants, sans supprimer les matchs que vous n\'avez pas joués.',
+        calendarStatus: 'Statut',
+        calendarConfirmed: 'Confirmé',
+        calendarTentative: 'Tentatif',
+        calendarOpponent: 'Adversaire',
 
         // Days
         monday: 'Lundi',
@@ -182,7 +198,7 @@ export const translations = {
 
         // Lock Screen
         tournamentConcluded: 'Tournoi terminé',
-        lockScreenDesc: 'Le tournoi Calcutta 2026 est terminé et cet outil de planification n\'est plus disponible.',
+        lockScreenDesc: 'Le tournoi Calcutta 2026 est terminé. Cette application était fournie pour aider à planifier votre semaine, et l\'horaire affiché ici peut être inexact; référez-vous à l\'horaire officiel pour les dates, heures et pistes des matchs.',
         lockedOn: 'Site verrouillé le',
         visitClub: 'Visiter le Club de curling de Baie-d\'Urfé',
 
