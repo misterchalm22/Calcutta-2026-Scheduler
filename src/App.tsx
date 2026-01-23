@@ -82,7 +82,7 @@ export default function App() {
     return (
         <div>
             <DisclaimerBanner lang={lang} />
-            <Header teamName={teamName} lang={lang} theme={theme} onToggleTheme={toggleTheme}>
+            <Header teamId={teamId ?? undefined} lang={lang} theme={theme} onToggleTheme={toggleTheme}>
                 <LanguageSwitcher lang={lang} onChange={setLang} />
             </Header>
 

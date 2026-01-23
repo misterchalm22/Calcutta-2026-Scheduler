@@ -12,6 +12,7 @@ export function Tooltip({ content, children, position = 'top', delay = 200 }: To
     const [isVisible, setIsVisible] = useState(false);
     const [coords, setCoords] = useState({ top: 0, left: 0 });
     const triggerRef = useRef<HTMLDivElement>(null);
+    const tooltipRef = useRef<HTMLDivElement>(null);
     const timeoutRef = useRef<number | null>(null);
 
     const updatePosition = () => {
@@ -25,6 +26,7 @@ export function Tooltip({ content, children, position = 'top', delay = 200 }: To
             let left = 0;
 
             const gap = 8; // space between trigger and tooltip
+            const viewportPadding = 8;
 
             switch (position) {
                 case 'top':
@@ -43,6 +45,46 @@ export function Tooltip({ content, children, position = 'top', delay = 200 }: To
                     top = rect.top + rect.height / 2;
                     left = rect.right + gap;
                     break;
+            }
+
+            const tooltipRect = tooltipRef.current?.getBoundingClientRect();
+            if (tooltipRect) {
+                const viewportWidth = window.innerWidth;
+                const viewportHeight = window.innerHeight;
+
+                if (position === 'top' || position === 'bottom') {
+                    const minLeft = viewportPadding + tooltipRect.width / 2;
+                    const maxLeft = viewportWidth - viewportPadding - tooltipRect.width / 2;
+                    if (maxLeft >= minLeft) {
+                        left = Math.min(Math.max(left, minLeft), maxLeft);
+                    } else {
+                        left = viewportWidth / 2;
+                    }
+
+                    if (position === 'top') {
+                        const minTop = viewportPadding + tooltipRect.height;
+                        top = Math.max(top, minTop);
+                    } else {
+                        const maxTop = viewportHeight - viewportPadding - tooltipRect.height;
+                        top = Math.min(top, maxTop);
+                    }
+                } else {
+                    const minTop = viewportPadding + tooltipRect.height / 2;
+                    const maxTop = viewportHeight - viewportPadding - tooltipRect.height / 2;
+                    if (maxTop >= minTop) {
+                        top = Math.min(Math.max(top, minTop), maxTop);
+                    } else {
+                        top = viewportHeight / 2;
+                    }
+
+                    if (position === 'left') {
+                        const minLeft = viewportPadding + tooltipRect.width;
+                        left = Math.max(left, minLeft);
+                    } else {
+                        const maxLeft = viewportWidth - viewportPadding - tooltipRect.width;
+                        left = Math.min(left, maxLeft);
+                    }
+                }
             }
 
             setCoords({ top, left });
@@ -64,17 +106,24 @@ export function Tooltip({ content, children, position = 'top', delay = 200 }: To
 
     useEffect(() => {
         if (isVisible) {
+            const rafId = window.requestAnimationFrame(updatePosition);
             window.addEventListener('scroll', updatePosition, true);
             window.addEventListener('resize', updatePosition);
+            return () => {
+                window.cancelAnimationFrame(rafId);
+                window.removeEventListener('scroll', updatePosition, true);
+                window.removeEventListener('resize', updatePosition);
+                if (timeoutRef.current !== null) {
+                    clearTimeout(timeoutRef.current);
+                }
+            };
         }
         return () => {
-            window.removeEventListener('scroll', updatePosition, true);
-            window.removeEventListener('resize', updatePosition);
             if (timeoutRef.current !== null) {
                 clearTimeout(timeoutRef.current);
             }
         };
-    }, [isVisible]);
+    }, [isVisible, position]);
 
     return (
         <div
@@ -95,6 +144,7 @@ export function Tooltip({ content, children, position = 'top', delay = 200 }: To
                         left: coords.left,
                         position: 'fixed'
                     }}
+                    ref={tooltipRef}
                 >
                     {content}
                 </div>,
@@ -110,9 +160,11 @@ export function Tooltip({ content, children, position = 'top', delay = 200 }: To
                     z-index: 9999; /* Higher than likely anything else */
                     box-shadow: var(--shadow-lg);
                     pointer-events: none;
-                    white-space: nowrap;
                     border: 1px solid var(--border-color, #4A5568);
-                    min-width: max-content;
+                    max-width: min(90vw, 320px);
+                    white-space: normal;
+                    overflow-wrap: break-word;
+                    word-break: break-word;
                     opacity: 0;
                     animation: tooltip-fade-in 0.15s forwards;
                 }

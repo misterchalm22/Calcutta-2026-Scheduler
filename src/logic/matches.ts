@@ -17,8 +17,7 @@ export const getMatchById = (id: string): Match | undefined => MATCHES[id];
 export const getStartingMatch = (teamId: number): string | undefined => STARTING_MATCHES[teamId];
 
 export const isTerminalState = (state: string | null): state is TerminalState => {
-    return state === 'CHAMPION' ||
-        state === 'A_WINNER' ||
+    return state === 'A_WINNER' ||
         state === 'B_WINNER' ||
         state === 'C_WINNER' ||
         state === 'D_WINNER' ||
@@ -29,21 +28,19 @@ export const isTerminalState = (state: string | null): state is TerminalState =>
 export const getTerminalStateLabel = (state: TerminalState, lang: 'en' | 'fr' = 'en'): string => {
     const labels = {
         en: {
-            CHAMPION: '🏆 CHAMPION!',
-            A_WINNER: '🥈 A Section Runner-Up',
-            B_WINNER: '🥉 B Section Winner',
-            C_WINNER: '🏅 C Section Winner',
-            D_WINNER: '🏅 D Section Winner',
-            E_WINNER: '🏅 E Section Winner',
+            A_WINNER: '🏆 A Champion!',
+            B_WINNER: '🏆 B Champion!',
+            C_WINNER: '🏆 C Champion!',
+            D_WINNER: '🏆 D Champion!',
+            E_WINNER: '🏆 E Champion!',
             OUT: '❌ Eliminated'
         },
         fr: {
-            CHAMPION: '🏆 CHAMPION!',
-            A_WINNER: '🥈 Finaliste Section A',
-            B_WINNER: '🥉 Gagnant Section B',
-            C_WINNER: '🏅 Gagnant Section C',
-            D_WINNER: '🏅 Gagnant Section D',
-            E_WINNER: '🏅 Gagnant Section E',
+            A_WINNER: '🏆 Champion A!',
+            B_WINNER: '🏆 Champion B!',
+            C_WINNER: '🏆 Champion C!',
+            D_WINNER: '🏆 Champion D!',
+            E_WINNER: '🏆 Champion E!',
             OUT: '❌ Éliminé'
         }
     };
@@ -76,9 +73,9 @@ export const getMatchSource = (matchId: string, lang: 'en' | 'fr' = 'en'): strin
         'A13': `${won} A6 vs ${won} A7`,
         'A14': `${won} A8 vs ${won} A9`,
         'A15': `${won} A10 vs ${won} A11`,
-        'A16': `${won} A12 vs ${won} A14`,
-        'A17': `${won} A13`,
-        'A_FINAL': `${won} A15 vs ${won} A16 vs ${won} A17`,
+        'A16': `${won} A12 vs ${won} A15`,
+        'A17': `${won} A13 vs ${won} A14`,
+        'A_FINAL': `${won} A16 vs ${won} A17`,
         'B1': `${lost} A15 vs ${lost} A17`,
         'B_FINAL': `${lost} A16 vs ${won} B1`,
         'C1': `${lost} A11 vs ${lost} A12`,

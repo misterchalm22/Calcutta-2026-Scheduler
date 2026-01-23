@@ -12,7 +12,6 @@ export interface Match {
 }
 
 export type TerminalState =
-    | 'CHAMPION'
     | 'A_WINNER'
     | 'B_WINNER'
     | 'C_WINNER'

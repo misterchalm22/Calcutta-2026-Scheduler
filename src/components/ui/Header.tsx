@@ -1,16 +1,20 @@
 import type { ReactNode } from 'react';
 import type { Language } from '../../data/i18n';
 import type { Theme } from '../../hooks/useTheme';
+import { getTeamById } from '../../data/teams';
+import { TeamNameDisplay } from '../TeamNameDisplay';
 
 interface HeaderProps {
-    teamName?: string;
+    teamId?: number;
     lang?: Language;
     theme?: Theme;
     onToggleTheme?: () => void;
     children?: ReactNode;
 }
 
-export function Header({ teamName, lang = 'en', theme, onToggleTheme, children }: HeaderProps) {
+export function Header({ teamId, lang = 'en', theme, onToggleTheme, children }: HeaderProps) {
+    const team = teamId ? getTeamById(teamId) : undefined;
+
     return (
         <header className="header" style={{
             padding: 'var(--space-4)',
@@ -57,10 +61,10 @@ export function Header({ teamName, lang = 'en', theme, onToggleTheme, children }
                 <p className="header-subtitle">
                     {lang === 'fr' ? "Club de curling de Baie-d'Urfé" : "Baie d'Urfe Curling Club"} • 2026
                 </p>
-                {teamName && (
-                    <p style={{ marginTop: 'var(--space-2)', fontWeight: 600, color: 'var(--color-primary)', fontSize: '1.1rem' }}>
-                        {teamName}
-                    </p>
+                {team && (
+                    <div className="header-team">
+                        <TeamNameDisplay team={team} showInfoIcon showTeamId highContrast />
+                    </div>
                 )}
             </div>
         </header>

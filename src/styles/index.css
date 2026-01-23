@@ -377,6 +377,14 @@ p {
   letter-spacing: 0.05em;
 }
 
+.header-team {
+  margin-top: var(--space-2);
+  display: flex;
+  justify-content: center;
+  color: var(--color-primary);
+  font-size: 1.05rem;
+}
+
 /* Match Card - The Hero Element */
 .match-card {
   background: var(--bg-surface);
@@ -650,8 +658,8 @@ label {
 /* Schedule Grid */
 .schedule-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: var(--space-5);
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+  gap: var(--space-6);
 }
 
 .schedule-day-card {

@@ -7,16 +7,23 @@ interface TeamNameDisplayProps {
     lang?: Language; // For potential i18n of roles
     showInfoIcon?: boolean;
     highContrast?: boolean;
+    showTeamId?: boolean;
 }
 
-export function TeamNameDisplay({ team, showInfoIcon = true, highContrast = false }: TeamNameDisplayProps) {
+export function TeamNameDisplay({
+    team,
+    showInfoIcon = true,
+    highContrast = false,
+    showTeamId = false
+}: TeamNameDisplayProps) {
     // We'll use a tooltip that can be triggered by hovering the name OR clicking the icon
     // The icon provides a clear touch target for mobile
+    const displayLabel = showTeamId ? `Team ${team.id}: ${team.displayName}` : team.displayName;
 
     const RosterContent = (
         <div style={{ textAlign: 'left', minWidth: '180px' }}>
             <div style={{ fontWeight: 'bold', marginBottom: '6px', borderBottom: '1px solid rgba(255,255,255,0.2)', paddingBottom: '4px' }}>
-                {team.displayName}
+                {displayLabel}
             </div>
             <div style={{ fontSize: '0.8rem', display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '4px 12px' }}>
                 <span style={{ opacity: 0.7 }}>Skip:</span> <span style={{ fontWeight: 500 }}>{team.players.skip}</span>
@@ -28,14 +35,24 @@ export function TeamNameDisplay({ team, showInfoIcon = true, highContrast = fals
     );
 
     return (
-        <div className="team-name-display" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+        <div
+            className="team-name-display"
+            style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                flexWrap: 'wrap',
+                justifyContent: 'center',
+                maxWidth: '100%'
+            }}
+        >
             <Tooltip content={RosterContent}>
                 <span style={{
                     fontWeight: highContrast ? 700 : 600,
                     cursor: 'help',
                     borderBottom: '1px dotted currentColor'
                 }}>
-                    {team.displayName}
+                    {displayLabel}
                 </span>
             </Tooltip>
 

@@ -171,7 +171,7 @@ export const MATCHES: Record<string, Match> = {
         date: 'Thursday, January 29',
         time: '9:00 PM',
         sheet: '2',
-        winNext: 'A16',
+        winNext: 'A17',
         lossNext: 'C2',
         description: 'A Round 2'
     },
@@ -184,9 +184,9 @@ export const MATCHES: Record<string, Match> = {
         date: 'Friday, January 30',
         time: '6:45 PM',
         sheet: '3',
-        winNext: 'A_FINAL',
+        winNext: 'A16',
         lossNext: 'B1',
-        description: 'A Semifinal'
+        description: 'A Quarterfinal'
     },
     // A16: winner goes to A_FINAL, loser to B_FINAL.
     'A16': {
@@ -210,7 +210,7 @@ export const MATCHES: Record<string, Match> = {
         sheet: '1',
         winNext: 'A_FINAL',
         lossNext: 'B1',
-        description: 'A Quarterfinal'
+        description: 'A Semifinal'
     },
 
     // A final.
@@ -221,9 +221,9 @@ export const MATCHES: Record<string, Match> = {
         date: 'Sunday, February 1',
         time: '1:00 PM',
         sheet: '2',
-        winNext: 'CHAMPION',
-        lossNext: 'A_WINNER',
-        description: 'Championship Final'
+        winNext: 'A_WINNER',
+        lossNext: 'OUT',
+        description: 'A Final'
     },
 
     // B section - from A15/A16/A17 losers.

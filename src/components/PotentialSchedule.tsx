@@ -83,10 +83,7 @@ export function PotentialSchedule({
             </p>
 
             {/* Day-by-day schedule in grid */}
-            <div className="schedule-grid" style={{
-                gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
-                gap: 'var(--space-6)'
-            }}>
+            <div className="schedule-grid">
                 {DAYS_ORDER.map(day => {
                     const games = schedule.get(day) || [];
                     if (games.length === 0) return null;
