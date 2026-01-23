@@ -12,14 +12,19 @@ interface HeaderProps {
 
 export function Header({ teamName, lang = 'en', theme, onToggleTheme, children }: HeaderProps) {
     return (
-        <header className="header" style={{ position: 'relative', padding: 'var(--space-6) var(--space-4) var(--space-4)' }}>
+        <header className="header" style={{
+            padding: 'var(--space-4)',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 'var(--space-2)'
+        }}>
+            {/* Controls Row - Always top right, no overlap */}
             <div className="no-print" style={{
-                position: 'absolute',
-                top: 'var(--space-2)',
-                right: 'var(--space-4)',
                 display: 'flex',
+                justifyContent: 'flex-end',
                 alignItems: 'center',
-                gap: 'var(--space-3)'
+                gap: 'var(--space-3)',
+                width: '100%'
             }}>
                 {onToggleTheme && (
                     <button
@@ -28,15 +33,17 @@ export function Header({ teamName, lang = 'en', theme, onToggleTheme, children }
                             background: 'none',
                             border: '1px solid var(--color-border)',
                             borderRadius: 'var(--radius-full)',
-                            padding: '4px 8px',
+                            padding: '6px 10px',
                             cursor: 'pointer',
                             fontSize: '1.2rem',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
-                            color: 'var(--text-main)'
+                            color: 'var(--text-main)',
+                            lineHeight: 1
                         }}
                         title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
+                        aria-label={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
                     >
                         {theme === 'light' ? '🌙' : '☀️'}
                     </button>
@@ -44,15 +51,18 @@ export function Header({ teamName, lang = 'en', theme, onToggleTheme, children }
                 {children}
             </div>
 
-            <h1>🥌 {lang === 'fr' ? 'Planificateur Calcutta' : 'Calcutta Planner'}</h1>
-            <p className="header-subtitle">
-                {lang === 'fr' ? "Club de curling de Baie-d'Urfé" : "Baie d'Urfe Curling Club"} • 2026
-            </p>
-            {teamName && (
-                <p style={{ marginTop: 'var(--space-1)', fontWeight: 600, color: 'var(--color-primary)' }}>
-                    {teamName}
+            {/* Title Section */}
+            <div style={{ textAlign: 'center' }}>
+                <h1 style={{ marginTop: 0 }}>🥌 {lang === 'fr' ? 'Planificateur Calcutta' : 'Calcutta Planner'}</h1>
+                <p className="header-subtitle">
+                    {lang === 'fr' ? "Club de curling de Baie-d'Urfé" : "Baie d'Urfe Curling Club"} • 2026
                 </p>
-            )}
+                {teamName && (
+                    <p style={{ marginTop: 'var(--space-2)', fontWeight: 600, color: 'var(--color-primary)', fontSize: '1.1rem' }}>
+                        {teamName}
+                    </p>
+                )}
+            </div>
         </header>
     );
 }

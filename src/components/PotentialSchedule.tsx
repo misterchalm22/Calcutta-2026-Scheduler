@@ -100,9 +100,24 @@ export function PotentialSchedule({ teamId, teamName, pathHistory, lang }: Poten
 
             <div className="no-print mt-4">
                 <Button variant="secondary" block onClick={() => window.print()}>
-                    🖨️ {lang === 'fr' ? 'Imprimer' : 'Print'}
+                    🖨️ {lang === 'fr' ? 'Imprimer / Sauvegarder PDF' : 'Print / Save as PDF'}
                 </Button>
             </div>
+
+            {/* Floating Print Button for Mobile */}
+            <button
+                className="btn btn-fab no-print"
+                onClick={() => window.print()}
+                title={lang === 'fr' ? 'Imprimer' : 'Print'}
+                style={{
+                    position: 'fixed',
+                    bottom: '24px',
+                    right: '24px',
+                    zIndex: 100
+                }}
+            >
+                🖨️
+            </button>
         </Card>
     );
 }
