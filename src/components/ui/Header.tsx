@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Language } from '../../data/i18n';
-import type { Theme } from '../../hooks/useTheme';
+import type { Theme } from '../../contexts/ThemeContext';
 import { getTeamById } from '../../data/teams';
 import { TeamNameDisplay } from '../TeamNameDisplay';
 

@@ -1,8 +1,15 @@
-import { useState, useEffect } from 'react';
+import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 
 export type Theme = 'light' | 'dark';
 
-export function useTheme() {
+interface ThemeContextType {
+    theme: Theme;
+    toggleTheme: () => void;
+}
+
+const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
+
+export function ThemeProvider({ children }: { children: ReactNode }) {
     // Default to light as per user request
     const [theme, setTheme] = useState<Theme>(() => {
         const saved = localStorage.getItem('calcutta-theme');
@@ -26,5 +33,17 @@ export function useTheme() {
         setTheme(prev => prev === 'light' ? 'dark' : 'light');
     };
 
-    return { theme, toggleTheme };
+    return (
+        <ThemeContext.Provider value={{ theme, toggleTheme }}>
+            {children}
+        </ThemeContext.Provider>
+    );
+}
+
+export function useTheme() {
+    const context = useContext(ThemeContext);
+    if (context === undefined) {
+        throw new Error('useTheme must be used within a ThemeProvider');
+    }
+    return context;
 }
