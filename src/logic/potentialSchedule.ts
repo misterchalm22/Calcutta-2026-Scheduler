@@ -41,7 +41,7 @@ export function calculatePotentialSchedule(
     // Track which matches we've already added to avoid duplicates
     const addedMatches = new Set<string>();
 
-    // 1. Add all matches from history as DEFINITE
+    // 1. Add all recorded matches as definite
     let currentId: string | undefined = startingMatchId;
     for (const historyItem of pathHistory) {
         if (!currentId) break;
@@ -58,7 +58,7 @@ export function calculatePotentialSchedule(
     }
 
     // 2. BFS queue: [matchId, isFirstMatch]
-    // Start exploration from the match AFTER the last history item
+    // Start exploration from the next unresolved match to mark possibles
     if (!currentId) return sortSchedule(schedule);
 
     const queue: Array<[string, boolean]> = [[currentId, true]];
@@ -73,7 +73,7 @@ export function calculatePotentialSchedule(
 
         addedMatches.add(matchId);
 
-        // Add this match to the appropriate day
+        // Add this match to the schedule with definite/possible flag
         const dayGames = schedule.get(match.day) || [];
         dayGames.push({
             match,

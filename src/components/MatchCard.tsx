@@ -33,7 +33,7 @@ export function MatchCard({
 }: MatchCardProps) {
     const t = translations[lang];
 
-    // Show terminal state if tournament path is complete
+    // Terminal state renders a summary instead of a match card
     if (terminalState) {
         return (
             <TerminalStateCard
@@ -66,7 +66,7 @@ export function MatchCard({
                 <PathDisplay pathHistory={pathHistory} currentMatchId={matchInfo.id} />
             )}
 
-            {/* Match info - simplified layout to avoid redundant boxes */}
+            {/* Match info with emphasis on time and opponent */}
             <div className="text-center py-6" style={{ borderBottom: '1px solid var(--color-divider)', marginBottom: 'var(--space-8)' }}>
                 <div className="match-id" style={{ marginBottom: 'var(--space-1)', opacity: 0.7, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                     {getHumanizedMatchName(matchInfo.id)}
@@ -102,7 +102,7 @@ export function MatchCard({
                 </div>
             </div>
 
-            {/* Action buttons */}
+            {/* Result actions */}
             <div className="mt-8">
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-6)' }}>
                     <Button

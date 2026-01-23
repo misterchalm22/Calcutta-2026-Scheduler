@@ -44,7 +44,7 @@ const getOpponentDisplay = (matchId: string, teamId: number): string => {
         }
     }
 
-    // For later rounds, show generic description
+    // Later rounds do not have concrete opponents yet
     return match.description || `Winner of previous match`;
 };
 
@@ -85,7 +85,7 @@ export function useGameState(
     clearResults: () => void,
     removeLastResult: () => void
 ) {
-    // Calculate current position in bracket based on actual results
+    // Derive current bracket position from recorded results
     const gameState = useMemo(() => {
         if (!teamId) {
             return { matchId: null, terminalState: null };
@@ -93,7 +93,7 @@ export function useGameState(
         return calculateCurrentMatch(teamId, results);
     }, [teamId, results]);
 
-    // Get current match info
+    // Map current match id to renderable details
     const currentMatchInfo = useMemo((): MatchInfo | null => {
         if (!gameState.matchId || !teamId) return null;
 
@@ -111,23 +111,23 @@ export function useGameState(
         };
     }, [gameState.matchId, teamId]);
 
-    // Record a result
+    // Persist a win/loss for the current match
     const recordResult = useCallback((result: 'win' | 'loss') => {
         if (!gameState.matchId) return;
         addResult(gameState.matchId, result);
     }, [gameState.matchId, addResult]);
 
-    // Reset results
+    // Clear all recorded results
     const reset = useCallback(() => {
         clearResults();
     }, [clearResults]);
 
-    // Undo last result
+    // Remove the most recent result
     const undoLast = useCallback(() => {
         removeLastResult();
     }, [removeLastResult]);
 
-    // Get path taken so far
+    // Build the resolved path taken so far
     const pathHistory = useMemo(() => {
         if (!teamId) return [];
 
@@ -185,7 +185,7 @@ export function getAllPossiblePaths(teamId: number): Array<{
         const match = MATCHES[matchId];
         if (!match) return;
 
-        // Try winning
+        // Explore win path
         const winNext = match.winNext;
         if (isTerminalState(winNext)) {
             paths.push({
@@ -197,7 +197,7 @@ export function getAllPossiblePaths(teamId: number): Array<{
             explorePath(winNext, [...currentResults, 'win'], [...currentMatches, matchId]);
         }
 
-        // Try losing
+        // Explore loss path
         const lossNext = match.lossNext;
         if (isTerminalState(lossNext)) {
             paths.push({

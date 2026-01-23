@@ -1,15 +1,12 @@
 /**
- * Tournament bracket and match data for the 2026 Calcutta
- * SOURCE: Official PDF draw from teams-and-schedule/2026_calcutta_draw.pdf
+ * Tournament bracket and match data for the 2026 Calcutta.
+ * Source: teams-and-schedule/2026_calcutta_draw.pdf
  */
 
 import { Match } from '../types/matches';
 
 export const MATCHES: Record<string, Match> = {
-    // ============================================
-    // A SECTION - Round 1 - MONDAY
-    // From PDF: Each match shows "Loser [destination]"
-    // ============================================
+    // A section - round 1 (Monday). Loser mapping follows the official draw.
     'A1': {
         id: 'A1',
         section: 'A',
@@ -83,7 +80,7 @@ export const MATCHES: Record<string, Match> = {
         description: 'A Round 1'
     },
 
-    // A SECTION - Round 1 continued - TUESDAY
+    // A section - round 1 (Tuesday).
     'A7': {
         id: 'A7',
         section: 'A',
@@ -121,7 +118,7 @@ export const MATCHES: Record<string, Match> = {
         description: 'A Round 1'
     },
 
-    // A SECTION - Round 2
+    // A section - round 2.
     'A10': {
         id: 'A10',
         section: 'A',
@@ -179,8 +176,7 @@ export const MATCHES: Record<string, Match> = {
         description: 'A Round 2'
     },
 
-    // A SECTION - Semifinals/Quarterfinals
-    // From PDF: A15 has 3 possible feeders, loser goes to B1
+    // A section - playoffs (A15 has three feeders; loser goes to B1).
     'A15': {
         id: 'A15',
         section: 'A',
@@ -192,7 +188,7 @@ export const MATCHES: Record<string, Match> = {
         lossNext: 'B1',
         description: 'A Semifinal'
     },
-    // A16: Winner goes to A FINAL, loser to B FINAL
+    // A16: winner goes to A_FINAL, loser to B_FINAL.
     'A16': {
         id: 'A16',
         section: 'A',
@@ -204,7 +200,7 @@ export const MATCHES: Record<string, Match> = {
         lossNext: 'B_FINAL',
         description: 'A Semifinal'
     },
-    // A17: Winner goes to A16, loser to B1
+    // A17: winner goes to A16, loser to B1.
     'A17': {
         id: 'A17',
         section: 'A',
@@ -217,7 +213,7 @@ export const MATCHES: Record<string, Match> = {
         description: 'A Quarterfinal'
     },
 
-    // A FINAL
+    // A final.
     'A_FINAL': {
         id: 'A_FINAL',
         section: 'A',
@@ -230,9 +226,7 @@ export const MATCHES: Record<string, Match> = {
         description: 'Championship Final'
     },
 
-    // ============================================
-    // B SECTION - From A15/A16/A17 losers
-    // ============================================
+    // B section - from A15/A16/A17 losers.
     'B1': {
         id: 'B1',
         section: 'B',
@@ -256,9 +250,7 @@ export const MATCHES: Record<string, Match> = {
         description: 'B Final'
     },
 
-    // ============================================
-    // C SECTION - From A11-A14 losers
-    // ============================================
+    // C section - from A11-A14 losers.
     'C1': {
         id: 'C1',
         section: 'C',
@@ -293,9 +285,7 @@ export const MATCHES: Record<string, Match> = {
         description: 'C Final'
     },
 
-    // ============================================
-    // D SECTION - From A1-A10 losers
-    // ============================================
+    // D section - from A1-A10 losers.
     'D1': {
         id: 'D1',
         section: 'D',
@@ -396,9 +386,7 @@ export const MATCHES: Record<string, Match> = {
         description: 'D Final'
     },
 
-    // ============================================
-    // E SECTION - Last chance from D losers
-    // ============================================
+    // E section - last chance from D losers.
     'E1': {
         id: 'E1',
         section: 'E',
@@ -445,7 +433,7 @@ export const MATCHES: Record<string, Match> = {
     }
 };
 
-// Team starting matches from PDF
+// Team starting matches by team id.
 export const STARTING_MATCHES: Record<number, string> = {
     1: 'A1',   // D'Armancourt
     2: 'A4',   // Michalovic (John)

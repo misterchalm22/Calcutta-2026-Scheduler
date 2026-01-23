@@ -11,7 +11,7 @@ import { useGameState } from './hooks/useGameState';
 import type { Language } from './data/i18n';
 import { translations } from './data/i18n';
 
-// Components
+// UI components
 import { Header, DisclaimerBanner, Button, LanguageSwitcher } from './components/ui';
 import { TeamSelector } from './components/TeamSelector';
 import { MatchCard } from './components/MatchCard';
@@ -83,7 +83,7 @@ export default function App() {
             </Header>
 
             <main className="container">
-                {/* Team not selected view - logic stays the same */}
+                {/* Team selection view */}
                 {!teamId && (
                     <div style={{ maxWidth: '600px', margin: '0 auto' }}>
                         <TeamSelector
@@ -94,10 +94,10 @@ export default function App() {
                     </div>
                 )}
 
-                {/* Team selected */}
+                {/* Main dashboard once a team is selected */}
                 {teamId && (
                     <div className="dashboard">
-                        {/* Sidebar: Primary Actions & Current Match */}
+                        {/* Sidebar: actions and current match */}
                         <aside className="dashboard-left">
                             <div className={`data-save-banner ${saveEnabled ? 'enabled' : 'disabled'} no-print`}>
                                 <div className="data-save-info">
@@ -169,7 +169,7 @@ export default function App() {
                             )}
                         </aside>
 
-                        {/* Main Body: Information & Prediction */}
+                        {/* Main content: schedule projection */}
                         <main className="dashboard-right">
                             <PotentialSchedule
                                 teamId={teamId}

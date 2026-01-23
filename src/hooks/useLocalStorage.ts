@@ -80,7 +80,7 @@ const clearStoredData = (): void => {
 export function useLocalStorage() {
     const [data, setData] = useState<StoredData>(() => loadStoredData());
 
-    // Persist to localStorage when data changes (if saving is enabled)
+    // Persist to localStorage only when saving is enabled
     useEffect(() => {
         if (data.saveEnabled) {
             saveStoredData(data);
@@ -113,7 +113,7 @@ export function useLocalStorage() {
         setData(prev => {
             const newEnabled = !prev.saveEnabled;
             if (!newEnabled) {
-                // Clear storage when disabling
+                // Clear persisted data when disabling saves
                 clearStoredData();
             }
             return { ...prev, saveEnabled: newEnabled };

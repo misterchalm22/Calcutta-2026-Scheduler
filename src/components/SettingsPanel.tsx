@@ -33,7 +33,7 @@ export function SettingsPanel({
         <Card className="mt-4">
             <h3 className="mb-4">⚙️ {t.settingsTitle}</h3>
 
-            {/* VERY OBVIOUS Save Toggle */}
+            {/* Save toggle with explicit labels */}
             <div style={{ marginBottom: 'var(--space-6)' }}>
                 <label style={{
                     display: 'block',
@@ -79,7 +79,7 @@ export function SettingsPanel({
                 </div>
             </div>
 
-            {/* Actions */}
+            {/* Data actions */}
             <div className="flex gap-3">
                 <Button variant="outline" onClick={onChangeTeam} className="flex-1">
                     🔄 {t.changeTeam}
