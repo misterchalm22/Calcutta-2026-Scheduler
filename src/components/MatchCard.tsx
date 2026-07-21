@@ -1,19 +1,18 @@
 /**
  * Match Card Component
  * Displays current match information and action buttons
- *
- * TODO: Refactor this file. It contains multiple components (MatchCard, PathDisplay, TerminalStateCard)
- * that should be split into their own files. Separation of concerns is needed here.
  */
 
-import { Card, Button, SectionBadge, PathNode } from './ui';
+import { Card, Button, SectionBadge } from './ui';
 import type { MatchInfo } from '../hooks/useGameState';
 import type { TerminalState } from '../types/matches';
-import { getTerminalStateLabel, getMatchSource, getHumanizedMatchName } from '../logic/matches';
+import { getMatchSource, getHumanizedMatchName } from '../logic/matches';
 import type { Language } from '../data/i18n';
 import { translations } from '../data/i18n';
 
 import { OpponentSelector } from './OpponentSelector';
+import { PathDisplay } from './PathDisplay';
+import { TerminalStateCard } from './TerminalStateCard';
 
 interface MatchCardProps {
     matchInfo: MatchInfo | null;
@@ -67,23 +66,6 @@ export function MatchCard({
             </Card>
         );
     }
-
-    // Determine if the opponents are fixed (from match.teams in data)
-    // MatchInfo doesn't explicitly tell us if it's fixed, but we can infer it.
-    // If the opponent display name was derived from static data (not selection/description), it's fixed.
-    // Actually simpler: we can check MATCHES data by ID.
-    // But we don't want to import MATCHES here if we can avoid it.
-    // However, OpponentSelector takes an isFixed prop.
-    // Let's assume matches with 'teams' property are fixed.
-    // We'll perform a quick check using the OpponentSelector logic by passing !matchInfo.isFixed
-    // BUT we need to know that from parent or check the data.
-    // Since we are inside the component view, let's just make OpponentSelector robust or...
-    // Wait, OpponentSelector displays "Fixed Match" if isFixed=true.
-    // We want to replace the big "vs XYZ" text with the selector if it's NOT fixed.
-
-    // We should probably pass `isFixed` on `MatchInfo`?
-    // Let's check `useGameState`. It returns `MatchInfo`.
-    // I can update `MatchInfo` to include `isFixed` or `hasFixedOpponent`.
 
     return (
         <Card>
@@ -172,97 +154,6 @@ export function MatchCard({
                         </Button>
                     )}
                 </div>
-            </div>
-        </Card>
-    );
-}
-
-/**
- * Path Display Component
- * Shows the path taken through the bracket
- */
-interface PathDisplayProps {
-    pathHistory: Array<{ matchId: string; result: 'win' | 'loss' }>;
-    currentMatchId: string;
-}
-
-function PathDisplay({ pathHistory, currentMatchId }: PathDisplayProps) {
-    return (
-        <div className="path-display mb-4">
-            {pathHistory.map((item, index) => (
-                <span key={item.matchId} className="flex items-center gap-2">
-                    <PathNode matchId={item.matchId} result={item.result} />
-                    {index < pathHistory.length - 1 && <span className="path-arrow">→</span>}
-                </span>
-            ))}
-            {pathHistory.length > 0 && <span className="path-arrow">→</span>}
-            <PathNode matchId={currentMatchId} isCurrent />
-        </div>
-    );
-}
-
-/**
- * Terminal State Card Component
- * Shows when tournament path is complete
- */
-interface TerminalStateCardProps {
-    state: TerminalState;
-    pathHistory: Array<{ matchId: string; result: 'win' | 'loss' }>;
-    onReset: () => void;
-    onUndo: () => void;
-    canUndo: boolean;
-    lang: Language;
-}
-
-function TerminalStateCard({
-    state,
-    pathHistory,
-    onReset,
-    onUndo,
-    canUndo,
-    lang
-}: TerminalStateCardProps) {
-    const t = translations[lang];
-    const isWinner = state !== 'OUT';
-    const label = getTerminalStateLabel(state, lang);
-
-    return (
-        <Card>
-            {/* Path taken */}
-            {pathHistory.length > 0 && (
-                <div className="path-display mb-4">
-                    {pathHistory.map((item, index) => (
-                        <span key={item.matchId} className="flex items-center gap-2">
-                            <PathNode matchId={item.matchId} result={item.result} />
-                            {index < pathHistory.length - 1 && <span className="path-arrow">→</span>}
-                        </span>
-                    ))}
-                </div>
-            )}
-
-            <div className="terminal-state">
-                <div className="terminal-state-icon">
-                    {isWinner ? '🎉' : '😢'}
-                </div>
-                <h2 className="terminal-state-title" style={{
-                    color: isWinner ? 'var(--color-success)' : 'var(--text-secondary)'
-                }}>
-                    {label}
-                </h2>
-                <p className="text-muted mt-2">
-                    {isWinner ? t.congratulations : t.betterLuck}
-                </p>
-            </div>
-
-            <div className="flex gap-3 mt-6">
-                {canUndo && (
-                    <Button variant="outline" onClick={onUndo} className="flex-1">
-                        ↩️ {t.undoLast}
-                    </Button>
-                )}
-                <Button variant="primary" onClick={onReset} block={!canUndo}>
-                    🔄 {t.startOver}
-                </Button>
             </div>
         </Card>
     );
