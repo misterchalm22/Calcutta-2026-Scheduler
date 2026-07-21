@@ -3,7 +3,7 @@
  * Allows users to select their team from the roster
  */
 
-import { getAllTeams, type Team } from '../data/teams';
+import { getAllTeams, getTeamById, getSortedTeams, type Team } from '../data/teams';
 import { Card } from './ui';
 import type { Language } from '../data/i18n';
 import { translations } from '../data/i18n';
@@ -16,7 +16,7 @@ interface TeamSelectorProps {
 
 export function TeamSelector({ selectedTeamId, onSelectTeam, lang }: TeamSelectorProps) {
     const t = translations[lang];
-    const teams = getAllTeams();
+    const teams = getSortedTeams();
 
     const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
         const value = e.target.value;
@@ -71,8 +71,7 @@ interface TeamRosterPreviewProps {
 
 function TeamRosterPreview({ teamId, lang }: TeamRosterPreviewProps) {
     const t = translations[lang];
-    const teams = getAllTeams();
-    const team = teams.find(t => t.id === teamId);
+    const team = getTeamById(teamId);
 
     if (!team) return null;
 
