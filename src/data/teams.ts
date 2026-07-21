@@ -235,3 +235,10 @@ export const getTeamDisplayName = (id: number): string => {
 };
 
 export const getAllTeams = (): Team[] => Object.values(TEAMS);
+
+// Pre-calculated sorted teams for efficient UI rendering
+const SORTED_TEAMS = Object.freeze(
+    Object.values(TEAMS).sort((a, b) => a.displayName.localeCompare(b.displayName))
+);
+
+export const getSortedTeams = (): Team[] => [...SORTED_TEAMS];

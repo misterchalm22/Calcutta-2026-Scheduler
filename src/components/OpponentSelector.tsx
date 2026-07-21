@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { getAllTeams } from '../data/teams';
+import { getSortedTeams, getTeamById } from '../data/teams';
 import { TeamNameDisplay } from './TeamNameDisplay';
 import type { Language } from '../data/i18n';
 
@@ -24,7 +24,7 @@ export function OpponentSelector({
 }: OpponentSelectorProps) {
 
     const [isEditing, setIsEditing] = useState(false);
-    const allTeams = getAllTeams();
+    const allTeams = getSortedTeams();
 
     const handleSelect = (e: React.ChangeEvent<HTMLSelectElement>) => {
         const val = e.target.value;
@@ -44,7 +44,7 @@ export function OpponentSelector({
     if (isFixed) {
         // If we know the fixed team ID, show it with tooltip
         if (selectedTeamId) {
-            const team = allTeams.find(t => t.id === selectedTeamId);
+            const team = getTeamById(selectedTeamId);
             if (team) {
                 return (
                     <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
@@ -66,7 +66,7 @@ export function OpponentSelector({
     }
 
     if (selectedTeamId) {
-        const team = allTeams.find(t => t.id === selectedTeamId);
+        const team = getTeamById(selectedTeamId);
         if (team) {
             return (
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
@@ -113,7 +113,7 @@ export function OpponentSelector({
                     }}
                 >
                     <option value="">{lang === 'fr' ? 'Sélectionner...' : 'Select team...'}</option>
-                    {allTeams.sort((a, b) => a.displayName.localeCompare(b.displayName)).map(t => (
+                    {allTeams.map(t => (
                         <option key={t.id} value={t.id}>{t.displayName}</option>
                     ))}
                 </select>
