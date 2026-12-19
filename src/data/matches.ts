@@ -3,7 +3,7 @@
  * Source: teams-and-schedule/2026_calcutta_draw.pdf
  */
 
-import { Match } from '../types/matches';
+import type { Match } from '../types/matches.ts';
 
 export const MATCHES: Record<string, Match> = {
     // A section - round 1 (Monday). Loser mapping follows the official draw.
