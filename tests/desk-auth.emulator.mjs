@@ -47,6 +47,8 @@ try {
     await setDoc(draftDoc(convenor.db),draft);
     await assert.rejects(getDoc(draftDoc(guest.db)),expectedDenial);
     await assert.rejects(getDoc(draftDoc(skip.db)),expectedDenial);
+    assert.equal((await getDoc(drawDoc(guest.db))).exists(),false);
+    await assert.rejects(getDoc(scoreDoc(guest.db)),expectedDenial);
     show('only a bootstrapped convenor may create and read a private draft');
     const teams=Array.from({length:24},(_,i)=>({seed:i+1,skipName:'Private skip '+i,
         skipEmail:i===0?skip.email:i===1?other.email:'other'+i+'@example.test',
@@ -57,6 +59,8 @@ try {
     await seed.commit();
     const own=await getDocs(query(roster(skip.db),where('skipEmail','==',skip.email)));
     assert.deepEqual(own.docs.map(q=>q.id),['1']);
+    const otherOwn=await getDocs(query(roster(other.db),where('skipEmail','==',other.email)));
+    assert.deepEqual(otherOwn.docs.map(q=>q.id),['2']);
     await assert.rejects(getDocs(roster(skip.db)),expectedDenial);
     await assert.rejects(getDoc(teamDoc(skip.db,2)),expectedDenial);
     await assert.rejects(getDoc(teamDoc(guest.db)),expectedDenial);
@@ -64,7 +68,12 @@ try {
     await assert.rejects(updateDoc(teamDoc(skip.db),{skipEmail:other.email}),expectedDenial);
     await assert.rejects(updateDoc(teamDoc(skip.db),{seed:2}),expectedDenial);
     await updateDoc(teamDoc(skip.db),{name:'Renamed by skip',players:['Private player','','','']});
+    await assert.rejects(updateDoc(teamDoc(other.db),{name:'No'}),expectedDenial);
+    await updateDoc(teamDoc(other.db,2),{name:'Renamed by second skip',players:['Private second player','','','']});
     teams[0]=(await getDoc(teamDoc(convenor.db))).data();
+    teams[1]=(await getDoc(teamDoc(convenor.db,2))).data();
+    assert.equal(teams[0].players[0],'Private player');
+    assert.equal(teams[1].players[0],'Private second player');
     show('skip may read/write own roster only; public cannot read any private roster');
     const pub=publicDraft({...draft,revision:1},teams,1);
     await assert.rejects(setDoc(drawDoc(skip.db),{...pub,publishedAt:serverTimestamp()}),expectedDenial);
@@ -75,10 +84,20 @@ try {
     const publicSnap = (await getDoc(drawDoc(guest.db))).data();
     assert.equal(publicSnap.games.length,44);
     assert.equal(publicSnap.teams[0].name,'Renamed by skip');
+    assert.equal(publicSnap.teams[1].name,'Renamed by second skip');
+    const initial = resolveGames(publicSnap.games,(await getDoc(scoreDoc(guest.db))).data().results);
+    const before = scheduleForTeam(initial,1);
+    const beforeOther = scheduleForTeam(initial,2);
+    assert.ok(before.some(row=>row.confirmed));
+    assert.ok(before.some(row=>!row.confirmed && row.routes.some(r=>Object.keys(r.conditions).length)));
+    assert.ok(beforeOther.some(row=>row.confirmed) && beforeOther.some(row=>!row.confirmed));
+    show('before scoring, both skips have confirmed games and possible paths on the guest schedule');
     assert.ok(!JSON.stringify(publicSnap).includes('@'));
     assert.ok(!JSON.stringify(publicSnap).includes('Private'));
     show('atomic convenor publication is guest-readable and omits private data');
     const id=pub.games[0].id;
+    assert.throws(()=>changeResult(pub,{},id,{winner:2,scores:[9,4]}), /invalidScore/);
+    assert.throws(()=>changeResult(pub,{},pub.games.find(g=>g.final).id,{winner:1}), /unconfirmedGame/);
     const next=changeResult(pub,{},id,{winner:1,scores:[9,4]});
     await assert.rejects(setDoc(scoreDoc(skip.db),{version:1,results:next}),expectedDenial);
     await assert.rejects(setDoc(scoreDoc(guest.db),{version:1,results:next}),expectedDenial);
@@ -95,8 +114,32 @@ try {
     stop?.();
     const computed=resolveGames(publicSnap.games,publicResults);
     assert.equal(computed[0].result.winner,1);
-    assert.ok(scheduleForTeam(computed,1).some(q=>q.confirmed));
-    show('official score reaches a live anonymous client and promotes the winning team');
+    const after = scheduleForTeam(computed,1);
+    const afterOther = scheduleForTeam(computed,2);
+    assert.ok(after.length<before.length);
+    assert.ok(afterOther.length<beforeOther.length);
+    const winNext=computed.find(g=>g.game.inputs.some(f=>f.game===id && f.result==='win'));
+    const lossNext=computed.find(g=>g.game.inputs.some(f=>f.game===id && f.result==='loss'));
+    assert.ok(winNext.teams.includes(1));
+    assert.ok(lossNext.teams.includes(2));
+    assert.ok(after.find(q=>q.game.id===winNext.game.id).confirmed);
+    assert.ok(afterOther.find(q=>q.game.id===lossNext.game.id).confirmed);
+    show('official score reaches anonymous clients, advances both teams, and prunes impossible paths');
+    const feeder = winNext.game.inputs.find(f=>f.game!==id && 'game' in f);
+    assert.ok(feeder);
+    const otherGame = computed.find(g=>g.game.id===feeder.game);
+    assert.ok(otherGame.teams.every(t=>t!==null));
+    const ready=changeResult(pub,publicResults,otherGame.game.id,{winner:otherGame.teams[0]});
+    const completed=changeResult(pub,ready,winNext.game.id,{winner:1});
+    await setDoc(scoreDoc(convenor.db),{version:1,results:completed});
+    assert.ok((await getDoc(scoreDoc(guest.db))).data().results[winNext.game.id]);
+    assert.throws(()=>changeResult(pub,completed,id,null),/downstreamResult/);
+    const corrected=changeResult(pub,changeResult(pub,completed,winNext.game.id,null),id,null);
+    await setDoc(scoreDoc(convenor.db),{version:1,results:corrected});
+    const reconciled=resolveGames(publicSnap.games,(await getDoc(scoreDoc(guest.db))).data().results);
+    assert.ok(!reconciled.find(g=>g.game.id===id).result);
+    assert.ok(scheduleForTeam(reconciled,1).find(q=>q.game.id===winNext.game.id && !q.confirmed));
+    show('reject unsafe result corrections; clear downstream first to restore possible paths');
 } finally {
     await Promise.all(clients.map(async ({app,db})=>{await terminate(db);await deleteApp(app);}));
 }
