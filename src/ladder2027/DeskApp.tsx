@@ -7,6 +7,7 @@ import { defaultIce, publicDraft, resolveGames, scheduleForTeam } from './desk';
 import type { Draft, IceSettings, Published, ResolvedGame, Scoreboard, Team } from './desk';
 import { deskAuth, isConvenor, officialScore, publish, saveOwnTeam, saveSeat, signIn, signOutDesk,
     subscribeDraft, subscribePublished, subscribeScores, subscribeTeams, updateDraft } from './deskStore';
+import { buildTeamCalendar, calendarSlots, LEGACY_GAME_MINUTES, validCalendarDuration } from './calendar';
 import './desk.css';
 
 type Lang = 'en' | 'fr';
@@ -144,7 +145,7 @@ export default function DeskApp() {
             {user?.emailVerified && <button aria-pressed={view==='skip'} onClick={() => {setView('skip');setErr(undefined);}}>{t('My team · skip', 'Mon équipe · capitaine')}</button>}
             {canConvene && <button aria-pressed={view==='organize'} onClick={() => {setView('organize');setErr(undefined);}}>{t('Convenor desk', 'Bureau du tournoi')}</button>}
         </nav>
-        {view === 'public' && (pub ? <LadderView key={pub.version} t={t} lang={lang} snapshot={pub}
+        {view === 'public' && (pub ? <LadderView key={pub.version} tournamentId={id} t={t} lang={lang} snapshot={pub}
             scores={scores?.version === pub.version ? scores.results : undefined} /> :
             <section className="cd-panel"><h1>{t('Public ladder', 'Tableau public')}</h1>
                 {deskAuth && <p>{!slugOK(id) ? t('Invalid tournament code.', 'Code de tournoi invalide.') :
@@ -239,10 +240,10 @@ function Organizer({id, owner, draft, teams, pub, scores, t, lang, busy, task}: 
                             void task(() => publish(id,draft,teams,verifiedPreview),t('Public ladder updated.','Tableau public mis à jour.'));
                     }}>{t('Publish draft','Publier le brouillon')}</button>}</div>
                 {preview && !verifiedPreview && <p>{t('Setup changed; generate a new draft before publishing.', 'La configuration a changé; générez un nouveau brouillon.')}</p>}
-                {verifiedPreview && <LadderView t={t} lang={lang} snapshot={verifiedPreview} />}
+                {verifiedPreview && <LadderView tournamentId={id} t={t} lang={lang} snapshot={verifiedPreview} />}
             </>}
         </>}
-        {selectedSection === 'scores' && pub && <LadderView t={t} lang={lang} snapshot={pub}
+        {selectedSection === 'scores' && pub && <LadderView tournamentId={id} t={t} lang={lang} snapshot={pub}
             scores={scores?.version === pub.version ? scores.results : undefined}
             write={scores?.version === pub.version ? (idGame, value) => void task(() => officialScore(id,pub.version,idGame,value),
                 t('Official results updated.', 'Résultats officiels mis à jour.')) : undefined} busy={busy} />}
@@ -322,7 +323,8 @@ function ScoreForm({row, t, busy, write}: {
     </form>;
 }
 
-function LadderView({t,lang,snapshot,scores,write,busy=false}: {
+function LadderView({t,lang,snapshot,scores,write,tournamentId,busy=false}: {
+    tournamentId:string;
     t: Translate;lang: Lang;snapshot: Published;scores?: Scoreboard['results'];
     write?: (id:string,result:{winner:number;scores?:[number,number]}|null) => void;busy?:boolean;
 }) {
@@ -350,22 +352,16 @@ function LadderView({t,lang,snapshot,scores,write,busy=false}: {
             {write && row.teams.every(x=>x!=null) && <ScoreForm key={JSON.stringify(row.result ?? {})} row={row} t={t} busy={busy} write={result=>write(row.game.id,result)} />}
         </li>;
     };
-    const createCalendar = () => {
-        if (!filter) return;
-        const escape = (str: string) => str.replace(/\\/g,'\\\\').replace(/[;,]/g,c=>'\\'+c).replace(/\n/g,'\\n');
-        const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Calcutta 2027//Team schedule//EN'];
-        for (const row of filter.filter(r=>r.confirmed && !r.result)) {
-            const start = dateOf(snapshot.date,rowAt(row)).toISOString().replace(/[-:]/g,'').slice(0,15);
-            lines.push('BEGIN:VEVENT','UID:calcutta-'+snapshot.date+'-'+row.game.id+'-'+team+'@bdcc.local',
-                'DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',
-                'DTSTART;TZID=America/Toronto:'+start,
-                'SUMMARY:'+escape(snapshot.title+' · '+row.game.id+' · '+name(team ?? null)),
-                'LOCATION:'+escape('Sheet '+snapshot.ice[row.game.id].sheet),
-                'END:VEVENT');
-        }
-        lines.push('END:VCALENDAR');
-        const url=URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/calendar'}));
-        const link=document.createElement('a');link.href=url;link.download='calcutta-confirmed.ics';link.click();
+    const createCalendar = (kind: 'confirmed' | 'possible') => {
+        if (!filter || team == null) return;
+        const content = buildTeamCalendar(snapshot,filter,tournamentId,team,kind,lang);
+        const url = URL.createObjectURL(new Blob([content],{type:'text/calendar;charset=utf-8'}));
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `calcutta-2027-${tournamentId}-team-${team}-${kind}.ics`;
+        document.body.append(link);
+        link.click();
+        link.remove();
         window.setTimeout(()=>URL.revokeObjectURL(url),2000);
     };
     const divisions = [...new Set(resolved.map(row => row.game.division))];
@@ -379,10 +375,18 @@ function LadderView({t,lang,snapshot,scores,write,busy=false}: {
                 {snapshot.teams.map(q=><option value={q.seed} key={q.seed}>{q.name}</option>)}</select></label>
         </div>
         {filter ? <>
-            <h3>{t('Confirmed games','Matchs confirmés')} {filter.some(r=>r.confirmed && !r.result) &&
-                <button onClick={createCalendar}>{t('Export upcoming confirmed games','Exporter les matchs confirmés à venir')}</button>}</h3>
+            <h3>{t('Confirmed games','Matchs confirmés')} {calendarSlots(snapshot,filter,'confirmed').length > 0 &&
+                <button onClick={()=>createCalendar('confirmed')}>{t('Export upcoming confirmed games','Exporter les matchs confirmés à venir')}</button>}</h3>
             <ul className="cd-grid">{filter.filter(r=>r.confirmed).sort(compare).map(r=>card(r,r))}</ul>
             <h3>{t('Possible games','Matchs possibles')}</h3>
+            {calendarSlots(snapshot,filter,'possible').length > 0 && <button onClick={()=>createCalendar('possible')}>
+                {t('Download tentative time holds','Télécharger les plages provisoires')}
+            </button>}
+            <p>{t('Calendar downloads are snapshots, not live feeds. Import tentative holds separately so you can remove them as the ladder changes.',
+                'Les calendriers téléchargés sont des instantanés, sans mise à jour automatique. Importez les plages provisoires séparément pour pouvoir les retirer lorsque le tableau change.')}
+                {!validCalendarDuration(snapshot.gameMinutes) && ' ' + t(
+                    `This older schedule uses the ${LEGACY_GAME_MINUTES}-minute default.`,
+                    `Cet ancien horaire utilise la durée par défaut de ${LEGACY_GAME_MINUTES} minutes.`)}</p>
             <ul className="cd-grid">{filter.filter(r=>!r.confirmed).sort(compare).map(r=>card(r,r))}</ul>
         </> : mode==='draws' ? <ul className="cd-grid">{[...resolved].sort(compare).map(r=>card(r))}</ul> :
             divisions.map(d=><section key={d}><h3>{d==='Q' ? t('Qualifying','Qualification') : d==='P' ?

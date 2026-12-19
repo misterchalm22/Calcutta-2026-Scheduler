@@ -10,7 +10,7 @@ export const defaultIce = (): IceSettings => ({
 export type Draft = { owner: string; revision: number; title: string; date: string; ice: IceSettings };
 export type Team = { seed: number; skipEmail: string; skipName: string; name: string; players: [string, string, string, string] };
 export type PublicTeam = Pick<Team, 'seed' | 'name'>;
-export type Published = { version: number; title: string; date: string; draws: Draw[]; games: Game[];
+export type Published = { version: number; title: string; date: string; gameMinutes?: number; draws: Draw[]; games: Game[];
     format: Ladder['format']; ice: Record<string, Ice>; teams: PublicTeam[] };
 export type Result = { winner: number; scores?: [number, number] };
 export type Scoreboard = { version: number; results: Record<string, Result> };
@@ -23,7 +23,7 @@ export function publicDraft(draft: Draft, teams: Team[], version: number): Publi
     const result = buildSchedule(seeded.map(t => t.seed), draft.ice);
     if (!result.ok) throw new Error(result.reason);
     verifySchedule(result.ladder, draft.ice.draws, result.ice, draft.ice.gapMinutes, draft.ice.gameMinutes);
-    return { version, title: draft.title, date: draft.date, draws: draft.ice.draws,
+    return { version, title: draft.title, date: draft.date, gameMinutes: draft.ice.gameMinutes, draws: draft.ice.draws,
         games: result.ladder.games, format: result.ladder.format, ice: result.ice,
         teams: seeded.map(t => ({ seed: t.seed, name: t.name })) };
 }

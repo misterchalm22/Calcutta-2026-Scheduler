@@ -61,7 +61,10 @@ service cloud.firestore {
       allow get: if true;
       allow list: if false;
       allow create, update: if owner(id) &&
-        request.resource.data.keys().hasOnly(['title','date','draws','games','ice','teams','version','publishedAt','format']) &&
+        request.resource.data.keys().hasOnly(['title','date','draws','games','ice','teams','version','publishedAt','format','gameMinutes']) &&
+        (!('gameMinutes' in request.resource.data) ||
+          (request.resource.data.gameMinutes is int && request.resource.data.gameMinutes >= 30 &&
+           request.resource.data.gameMinutes <= 240)) &&
         validText(request.resource.data.title,100) &&
         request.resource.data.date is string && request.resource.data.draws is list &&
         request.resource.data.games is list && request.resource.data.games.size() >= 3 &&

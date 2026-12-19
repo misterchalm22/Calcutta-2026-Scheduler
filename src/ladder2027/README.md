@@ -103,7 +103,10 @@ Local test:
    Actual player names and sign-in email are never in the public snapshot.
 5. Generate and inspect the draft, then publish. Visitors need no account to read
    the published ladder, use By draw, or select a team to view confirmed and possible
-   games. The downloadable calendar exports confirmed unscored games only. The
+   games. The first calendar download contains confirmed unscored games. A separate
+   optional download contains tentative holds, one per uncovered draw start.
+   Both are static Montréal-time snapshots, not live subscriptions, and use the
+   published organizer game duration (120 minutes for older snapshots). The
    convenor records scores when both sides are known; later scores must be cleared
    before changing a result that would change later participants.
 6. Automated checks: `npm test -- --run`, `npm run test:ladder`, `npm run test:desk`,

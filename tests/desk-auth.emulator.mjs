@@ -42,7 +42,7 @@ try {
     assert.ok(marker.ok,await marker.text());
     await assert.rejects(setDoc(doc(other.db,'calcuttaConvenors',other.uid),{fixture:true}),expectedDenial);
     assert.equal((await getDoc(doc(convenor.db,'calcuttaConvenors',convenor.uid))).exists(),true);
-    const draft={owner:convenor.uid,revision:0,title:'Test Calcutta',date:'2027-01-25',ice:{...defaultIce(),draws:defaultDraws()}};
+    const draft={owner:convenor.uid,revision:0,title:'Test Calcutta',date:'2027-01-25',ice:{...defaultIce(),draws:defaultDraws(),gameMinutes:110}};
     await assert.rejects(setDoc(draftDoc(skip.db),{...draft,owner:skip.uid}),expectedDenial);
     await setDoc(draftDoc(convenor.db),draft);
     await assert.rejects(getDoc(draftDoc(guest.db)),expectedDenial);
@@ -77,12 +77,19 @@ try {
     show('skip may read/write own roster only; public cannot read any private roster');
     const pub=publicDraft({...draft,revision:1},teams,1);
     await assert.rejects(setDoc(drawDoc(skip.db),{...pub,publishedAt:serverTimestamp()}),expectedDenial);
+    await assert.rejects(setDoc(drawDoc(convenor.db),{...pub,gameMinutes:0,publishedAt:serverTimestamp()}),expectedDenial);
+    await assert.rejects(setDoc(drawDoc(convenor.db),{...pub,gameMinutes:110.5,publishedAt:serverTimestamp()}),expectedDenial);
+    const {gameMinutes: omittedDuration, ...olderSnapshot}=pub;
+    assert.equal(omittedDuration,110);
+    await setDoc(drawDoc(convenor.db),{...olderSnapshot,publishedAt:serverTimestamp()});
+    assert.equal((await getDoc(drawDoc(guest.db))).data().gameMinutes,undefined);
     const batch=writeBatch(convenor.db);
     batch.set(drawDoc(convenor.db),{...pub,publishedAt:serverTimestamp()});
     batch.set(scoreDoc(convenor.db),{version:1,results:{}});
     await batch.commit();
     const publicSnap = (await getDoc(drawDoc(guest.db))).data();
     assert.equal(publicSnap.games.length,44);
+    assert.equal(publicSnap.gameMinutes,110);
     assert.equal(publicSnap.teams[0].name,'Renamed by skip');
     assert.equal(publicSnap.teams[1].name,'Renamed by second skip');
     const initial = resolveGames(publicSnap.games,(await getDoc(scoreDoc(guest.db))).data().results);
