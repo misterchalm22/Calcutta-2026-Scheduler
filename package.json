@@ -11,7 +11,9 @@
     "deploy": "npm run build && firebase deploy --only hosting",
     "test": "vitest",
     "ladder": "node scripts/build-ladder.mjs",
-    "test:ladder": "node --test tests/ladder2027.checks.mjs"
+    "test:ladder": "node --test tests/ladder2027.checks.mjs",
+    "test:desk": "node --test tests/desk-2027.checks.mjs",
+    "emulate:2027": "firebase emulators:start --only auth,firestore --project demo-calcutta-2027 --config firebase.2027.json"
   },
   "dependencies": {
     "firebase": "^12.8.0",

@@ -78,3 +78,47 @@ preference search timed out before it found a valid draft, the result sets
 `preferenceSearchLimited`. Exit codes: 0 valid draft, 1 bad input, 2 no draft
 under the supplied model. Division policies beyond 19 remain draft rules,
 not an inference about official club cutoffs.
+
+## 2027 organizer, skip and public desk
+
+The web entry point is `/2027/<tournament-code>`. The root `/` remains the legacy
+2026 application. **No production Firebase project is configured or deployed by
+this change.** Choose a separate 2027 Firebase project; do **not** deploy or add
+these rules to the archived `calcutta-2026` project.
+
+Local test:
+1. Run `npm ci`, then `npm run emulate:2027` (requires Java; first run contacts Firebase
+   to download its emulator). This explicitly targets the fake `demo-calcutta-2027` project.
+2. In a second terminal run `VITE_CALCUTTA_EMULATORS=true npm run dev -- --host 127.0.0.1`, then
+   open `http://127.0.0.1:5173/2027/calcutta-2027`. Use the Google emulator popup to
+   create a fake identity.
+3. For a convenor, grant that account a document in `calcuttaConvenors/<Firebase UID>`
+   **through the emulator’s administrative API**. The regular app cannot create
+   grants or escalate itself. Example (demo project and loopback only):
+   `curl -X PATCH -H 'Authorization: Bearer owner' -H 'Content-Type: application/json' -d '{"fields":{"active":{"booleanValue":true}}}' 'http://127.0.0.1:8080/v1/projects/demo-calcutta-2027/databases/(default)/documents/calcuttaConvenors/FIREBASE_UID'`.
+   Sign out and back in after granting.
+4. Use Convenor desk to save the title, date, rest and available ice. Add skips in
+   seed order using their exact Google-verified emails. Share the copied URL manually.
+   A skip on that URL can sign in, choose My team, and edit only their own roster.
+   Actual player names and sign-in email are never in the public snapshot.
+5. Generate and inspect the draft, then publish. Visitors need no account to read
+   the published ladder, use By draw, or select a team to view confirmed and possible
+   games. The downloadable calendar exports confirmed unscored games only. The
+   convenor records scores when both sides are known; later scores must be cleared
+   before changing a result that would change later participants.
+6. Automated checks: `npm test -- --run`, `npm run test:ladder`, `npm run test:desk`,
+   and, with the emulators running, `node tests/desk-auth.emulator.mjs`.
+   The last script uses fake accounts, tests guest/skip/convenor access through live
+   Firebase SDK calls, tests result propagation to a subscribed guest, and never
+   contacts a production Firebase endpoint.
+
+Production setup: create a new project controlled by the organizer, enable a
+Firestore database and Google Authentication, allow the verified hosting domain
+in Auth, and set the separate `VITE_CALCUTTA_2027_*` variables in `.env.local` or CI.
+In the Firebase Console, grant each vetted organizer UID a `calcuttaConvenors`
+document (delete to revoke). Validate rules and preview with fake accounts before
+publishing real team names. Deploy with an explicit new project ID:
+`firebase deploy --project YOUR_2027_PROJECT_ID --config firebase.2027.json --only hosting,firestore:rules`.
+Never use the default project alias on this deployment. Build with `npm run build`
+first. There is no email invitation, no self-service convenor signup and no
+cross-tournament listing. A person needs the exact tournament link.

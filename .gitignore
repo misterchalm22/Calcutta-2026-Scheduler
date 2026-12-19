@@ -92,3 +92,7 @@ typings/
 
 # Test results
 test-results/
+
+# Local Firebase emulator logs and data.
+*-debug.log
+.firebase-emulator-data/

@@ -1,0 +1,32 @@
+.cd { --ink:#193047; --paper:#fff; --accent:#075671; color:var(--ink); max-width:72rem; margin:auto;
+  padding:clamp(.8rem,3vw,2rem); min-height:100vh; background:#edf5f8; font-family:system-ui,sans-serif; }
+.cd-top,.cd-actions,.cd-rows li,.cd-game header {display:flex; gap:.6rem; align-items:center; flex-wrap:wrap;}
+.cd-top,.cd-rows li,.cd-game header {justify-content:space-between;}
+.cd-brand {letter-spacing:.12em; font-size:clamp(1.4rem,4vw,2.4rem); text-decoration:none; color:var(--accent); font-weight:800;}
+.cd-top p {margin:.2rem 0 .8rem;}
+.cd a {color:var(--accent);}
+.cd-panel,.cd-ladder {margin-top:1rem; padding:clamp(.7rem,2vw,1.3rem); border:1px solid #c0d7df; border-radius:15px; background:var(--paper);}
+.cd h1,.cd h2,.cd h3 {line-height:1.2; margin:.6rem 0 .8rem;}
+.cd button,.cd input,.cd select {background:#fff; color:var(--ink); border:1px solid #7896a5; border-radius:8px; padding:.5rem .65rem; font:inherit; max-width:100%;}
+.cd button {cursor:pointer; min-height:40px;}
+.cd button:disabled {opacity:.55; cursor:not-allowed;}
+.cd .cd-primary,.cd button[aria-pressed=true] {background:var(--accent);color:#fff;}
+.cd label {display:grid;gap:.2rem;font-size:.92rem;}
+.cd .cd-check {display:flex; align-items:center; gap:.3rem;}
+.cd input[type=checkbox] {width:1.2rem;height:1.2rem;}
+.cd-form,.cd-team,.cd-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.65rem; align-items:end;}
+.cd-grid {align-items:stretch;}
+.cd-team {margin:.65rem 0;}
+.cd-rows,.cd-grid {padding:0;list-style:none;margin:.5rem 0;}
+.cd-rows li {padding:.5rem 0;border-bottom:1px solid #d6e2e8;overflow-wrap:anywhere;}
+.cd details {margin:.65rem 0;}
+.cd summary {cursor:pointer;}
+.cd-game {margin:0; background:#f3f8fa; border:1px solid #d0e0e8; border-radius:10px; padding:.55rem;}
+.cd-game header {font-size:.85rem;}
+.cd-side {display:flex;justify-content:space-between;padding:.4rem .3rem;gap:.5rem;overflow-wrap:anywhere;}
+.cd-winner {background:#d7f0e1;font-weight:700;border-radius:5px;}
+.cd-score {display:grid;grid-template-columns:1fr 1fr;gap:.4rem;}
+.cd-score input {width:100%;}
+.cd-warn,.cd-notice {padding:.65rem;border-radius:8px;background:#fff2d3;}
+.cd-notice {background:#d7f0e1;}
+.cd button:focus-visible,.cd input:focus-visible,.cd select:focus-visible,.cd summary:focus-visible {outline:3px solid #07758f;outline-offset:2px;}
