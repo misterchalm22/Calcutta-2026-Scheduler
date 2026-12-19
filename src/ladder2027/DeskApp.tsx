@@ -10,6 +10,14 @@ import { deskAuth, isConvenor, officialScore, publish, saveOwnTeam, saveSeat, si
 import './desk.css';
 
 type Lang = 'en' | 'fr';
+const langKey = 'calcutta-2027-language';
+const readLanguage = (): Lang => {
+    try { return window.localStorage.getItem(langKey) === 'fr' ? 'fr' : 'en'; }
+    catch { return 'en'; }
+};
+const saveLanguage = (next: Lang) => {
+    try { window.localStorage.setItem(langKey, next); } catch { /* Storage can be disabled. */ }
+};
 type Translate = (en: string, fr: string) => string;
 const blankPlayers = (): Team['players'] => ['', '', '', ''];
 const blankTeam = (): Team => ({seed: 1, skipName: '', skipEmail: '', name: '', players: blankPlayers()});
@@ -43,7 +51,7 @@ const labels = (t: Translate, e: unknown) => {
 };
 
 export default function DeskApp() {
-    const [lang, setLang] = useState<Lang>('en');
+    const [lang, setLang] = useState<Lang>(readLanguage);
     const t: Translate = (en, fr) => lang === 'en' ? en : fr;
     const id = started(window.location.pathname);
     const [target, setTarget] = useState(id || 'calcutta-2027');
@@ -53,7 +61,7 @@ export default function DeskApp() {
     const [teams, setTeams] = useState<Team[]>([]);
     const [pub, setPub] = useState<Published>();
     const [scores, setScores] = useState<Scoreboard>();
-    const [loaded, setLoaded] = useState(false);
+    const [publishedState, setPublishedState] = useState<'checking' | 'not-published' | 'unavailable'>('checking');
     const [view, setView] = useState<'public'|'organize'|'skip'>('public');
     const [err, setErr] = useState<unknown>();
     const [notice, setNotice] = useState('');
@@ -76,7 +84,7 @@ export default function DeskApp() {
     }, [user]);
     useEffect(() => {
         if (!deskAuth || !slugOK(id)) return;
-        return subscribePublished(id, v => {setPub(v);setLoaded(true);}, e => {setErr(e);setLoaded(true);});
+        return subscribePublished(id, v => {setPub(v);setPublishedState('not-published');}, e => {setErr(e);setPublishedState('unavailable');});
     }, [id]);
     useEffect(() => {
         if (!pub) return;
@@ -102,6 +110,11 @@ export default function DeskApp() {
         try {await fn(); if (success) setNotice(success);} catch (e) {setErr(e);}
         finally {setBusy(false);}
     };
+    const toggleLanguage = () => {
+        const next = lang === 'en' ? 'fr' : 'en';
+        saveLanguage(next);
+        setLang(next);
+    };
     const route = (ev: FormEvent) => {
         ev.preventDefault();
         if (slugOK(target)) window.location.assign(path(target));
@@ -110,7 +123,7 @@ export default function DeskApp() {
     return <main className="cd">
         <header className="cd-top"><div><a href="/2027" className="cd-brand">CALCUTTA <b>2027</b></a>
             <p>{t('Three sheets. One live ladder.', 'Trois pistes. Un tableau en direct.')}</p></div>
-            <div className="cd-actions"><button onClick={() => setLang(lang === 'en' ? 'fr' : 'en')} lang={lang === 'en' ? 'fr' : 'en'}>{lang === 'en' ? 'Français' : 'English'}</button>
+            <div className="cd-actions"><button onClick={toggleLanguage} lang={lang === 'en' ? 'fr' : 'en'}>{lang === 'en' ? 'Français' : 'English'}</button>
                 {deskAuth && (user ? <button onClick={() => void task(signOutDesk)}>{t('Sign out', 'Se déconnecter')}</button> :
                     <button onClick={() => void task(signIn)} disabled={busy}>{t('Continue with Google', 'Continuer avec Google')}</button>)}</div>
         </header>
@@ -133,9 +146,11 @@ export default function DeskApp() {
         </nav>
         {view === 'public' && (pub ? <LadderView key={pub.version} t={t} lang={lang} snapshot={pub}
             scores={scores?.version === pub.version ? scores.results : undefined} /> :
-            <section className="cd-panel"><h1>{t('Public ladder', 'Tableau public')}</h1><p>{
-                loaded ? t('Nothing published for this code yet.', 'Aucun tableau publié pour ce code.') :
-                    t('Checking for the published ladder…', 'Recherche du tableau publié…')}</p></section>)}
+            <section className="cd-panel"><h1>{t('Public ladder', 'Tableau public')}</h1>
+                {deskAuth && <p>{!slugOK(id) ? t('Invalid tournament code.', 'Code de tournoi invalide.') :
+                    publishedState === 'not-published' ? t('Nothing published for this code yet.', 'Aucun tableau publié pour ce code.') :
+                    publishedState === 'unavailable' ? t('Could not check the published ladder.', 'Impossible de vérifier le tableau publié.') :
+                    t('Checking for the published ladder…', 'Recherche du tableau publié…')}</p>}</section>)}
         {view === 'skip' && <section className="cd-panel"><h1>{t('Your team', 'Votre équipe')}</h1>
             <p>{t('Sign in with the exact Google email given to the convenor. Player details stay private.', 'Utilisez l’adresse Google donnée au responsable. Les noms des joueurs restent privés.')}</p>
             {memberRead && !teams.length && <p>{t('No team is assigned to this email yet.', 'Aucune équipe attribuée à cette adresse.')}</p>}
